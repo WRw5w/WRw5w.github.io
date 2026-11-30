@@ -1,0 +1,226 @@
+{
+  "profile": {
+    "name": "张程晰",
+    "handle": "WRw5w",
+    "school": "西南石油大学",
+    "college": "计算机与软件学院",
+    "major": "物联网工程",
+    "cohort": "2025级",
+    "role": "物联网二班班长",
+    "campus": "成都校区",
+    "github": "https://github.com/WRw5w",
+    "email": "",
+    "gpaRank": 1,
+    "gpaCohortSize": 58,
+    "comprehensiveRank": 1,
+    "english": "通过 CET-4"
+  },
+  "taskWatcher": {
+    "name": "TaskWatcher智能体任务监控与架构探索",
+    "link": "https://github.com/WRw5w/web-presentation",
+    "status": "设计与架构探索；汇报材料不等于已验证的完整实现",
+    "points": [
+      "设计Windows常驻监听器观察进程PID和状态变化，并在任务结束时触发Agent处理轮次。",
+      "设计事件监听与Heartbeat检查相结合的机制，读取持久状态、日志、退出原因和执行回执。",
+      "对比单Agent、父子Agent与Agent Team架构，探索任务看板、后台执行和结构化结果同步。"
+    ]
+  },
+  "aicResults": [
+    {
+      "id": "aic-cutting-2026",
+      "competition": "全球校园人工智能算法精英大赛",
+      "topic": "棒材组合订单高效锯切优化",
+      "stage": "初赛",
+      "team": "鱼不吃猫",
+      "rank": 3,
+      "score": 100,
+      "note": "截图所示榜单成绩，非正式奖项"
+    },
+    {
+      "id": "aic-image-2026",
+      "competition": "全球校园人工智能算法精英大赛",
+      "topic": "面向噪声标签数据的细粒度图像识别鲁棒微调",
+      "stage": "初赛",
+      "team": "swpu_1",
+      "rank": 35,
+      "score": 78.2433,
+      "note": "截图所示榜单成绩，非正式奖项"
+    }
+  ],
+  "awards": [
+    {
+      "id": "lanqiao-python-national-2026",
+      "name": "第十七届蓝桥杯全国大学生软件和信息技术大赛",
+      "stage": "软件赛Python程序设计大学B组全国总决赛",
+      "prize": "一等奖",
+      "date": "2026-06",
+      "category": "国奖材料"
+    },
+    {
+      "id": "baidu-final-2026",
+      "name": "第22届百度之星程序设计大赛",
+      "stage": "决赛人才专项赛道",
+      "prize": "金奖",
+      "date": "2026-08",
+      "category": "国奖材料"
+    },
+    {
+      "id": "matibei-national-2026",
+      "name": "2026年第八届码蹄杯程序设计大赛",
+      "stage": "本科院校赛道国赛",
+      "prize": "金奖",
+      "date": "2026-08",
+      "category": "国奖材料"
+    },
+    {
+      "id": "lanqiao-python-sichuan-2026",
+      "name": "第十七届蓝桥杯全国大学生软件和信息技术大赛",
+      "stage": "软件赛Python程序设计大学B组四川赛区",
+      "prize": "一等奖",
+      "date": "2026-05",
+      "category": "省奖材料"
+    },
+    {
+      "id": "lanqiao-cpp-sichuan-2026",
+      "name": "第十七届蓝桥杯全国大学生软件和信息技术大赛",
+      "stage": "软件赛C/C++程序设计大学B组四川赛区",
+      "prize": "一等奖",
+      "date": "2026-05",
+      "category": "省奖材料"
+    },
+    {
+      "id": "baidu-province-2026",
+      "name": "第22届百度之星程序设计大赛",
+      "stage": "省赛人才专项赛道",
+      "prize": "金奖",
+      "date": "2026-06",
+      "category": "省奖材料"
+    },
+    {
+      "id": "matibei-sichuan-2026",
+      "name": "2026年第八届码蹄杯程序设计大赛",
+      "stage": "本科院校赛道四川赛区省赛",
+      "prize": "金奖",
+      "date": "2026-06",
+      "category": "省奖材料"
+    },
+    {
+      "id": "icpc-shenyang-2026",
+      "name": "2026年ICPC国际大学生程序设计竞赛全国邀请赛（沈阳）",
+      "stage": "全国邀请赛",
+      "prize": "铜奖",
+      "date": "2026-07",
+      "category": "国奖材料"
+    },
+    {
+      "id": "icpc-guizhou-2026",
+      "name": "2026—2027国际大学生程序设计竞赛贵州省赛",
+      "stage": "省赛",
+      "prize": "银奖",
+      "date": "2026-09",
+      "category": "省奖材料"
+    },
+    {
+      "id": "chongqing-2026",
+      "name": "2026年重庆市第十四届大学生程序设计大赛",
+      "stage": "重庆省赛",
+      "prize": "银奖",
+      "date": "2026-06",
+      "category": "省奖材料"
+    },
+    {
+      "id": "ccpc-qinhuangdao-2026",
+      "name": "2026年中国大学生程序设计竞赛全国邀请赛（秦皇岛）",
+      "stage": "以团队证书原文为准",
+      "prize": "铜奖",
+      "date": "2026-05-24",
+      "category": "全国或跨区域赛事，学校认定级别待按填报规则核对"
+    },
+    {
+      "id": "china-asean-2026",
+      "name": "2026中国—东盟国际大学生程序设计大赛（桂林）",
+      "stage": "以团队证书原文为准",
+      "prize": "铜奖",
+      "date": "2026-05-31",
+      "category": "全国或跨区域赛事，学校认定级别待按填报规则核对"
+    },
+    {
+      "id": "qingyun-5",
+      "name": "第五届青云杯程序设计竞赛",
+      "stage": "校级比赛",
+      "prize": "一等奖",
+      "date": "已归档",
+      "category": "校级（本人确认）"
+    },
+    {
+      "id": "qianfeng-8",
+      "name": "第八届千峰杯程序设计竞赛",
+      "stage": "校级比赛",
+      "prize": "二等奖",
+      "date": "已归档",
+      "category": "校级（本人确认）"
+    },
+    {
+      "id": "future-cup-2025",
+      "name": "首届未来计算杯",
+      "stage": "校院级比赛",
+      "prize": "谷歌创意香蕉奖",
+      "date": "2025-12",
+      "category": "校院级材料"
+    },
+    {
+      "id": "baidu-preliminary-2026",
+      "name": "第22届百度之星程序设计大赛",
+      "stage": "初赛",
+      "prize": "银奖",
+      "date": "2026-09-01",
+      "category": "级别待核定"
+    },
+    {
+      "id": "ccf-algorithm-2025",
+      "name": "第二届CCF算法能力大赛",
+      "stage": "以证书原文为准",
+      "prize": "三等奖",
+      "date": "2025-12-31",
+      "category": "级别待核定"
+    },
+    {
+      "id": "nowcoder-winter-2026",
+      "name": "第九届牛客寒假算法基础集训营",
+      "stage": "寒假集训营",
+      "prize": "三等奖",
+      "date": "2026-02",
+      "category": "集训营奖项，级别待核定"
+    },
+    {
+      "id": "network-challenge-southwest-2026",
+      "name": "中国高校计算机大赛—2026网络技术挑战赛",
+      "stage": "西南赛区",
+      "prize": "三等奖",
+      "date": "2026-06",
+      "category": "省奖材料（按用户源文件名归类）"
+    }
+  ],
+  "skills": [
+    {
+      "name": "大学英语水平",
+      "summary": "通过CET-4"
+    },
+    {
+      "name": "程序设计",
+      "summary": "使用Python、C/C++参加程序设计竞赛，具备算法实现与调试经验"
+    },
+    {
+      "name": "开发与排版工具",
+      "summary": "熟练使用Codex、GitHub、LaTeX"
+    },
+    {
+      "name": "远程训练",
+      "summary": "具备在远程服务器上运行模型训练任务的经验"
+    },
+    {
+      "name": "自主学习",
+      "summary": "系统学习过D2L《动手学深度学习》与JYY操作系统课程"
+    }
+  ]
+}

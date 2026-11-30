@@ -1,0 +1,85 @@
+[
+  {
+    "project": "taskwatcher",
+    "name": "TaskWatcher",
+    "description": "从常驻进程监听、Heartbeat 回执到多 Agent 协作拓扑的探索笔记。",
+    "articles": [
+      {
+        "project": "taskwatcher",
+        "slug": "taskwatcher-process-heartbeat",
+        "title": "TaskWatcher 探索（一）：Windows 常驻进程监听与 Heartbeat 双通道回执设计",
+        "summary": "围绕长耗时本地任务与远程训练脚本，探索如何用外部 PID 常驻监听结合周期性 Heartbeat 巡检生成结构化回执。",
+        "order": 1,
+        "sourceUpdatedAt": "2026-11-24T12:30:00.000Z",
+        "codeBlocks": 1,
+        "tables": 0,
+        "sourceReferencesAdapted": 0
+      },
+      {
+        "project": "taskwatcher",
+        "slug": "taskwatcher-agent-topologies",
+        "title": "TaskWatcher 探索（二）：单 Agent、父子委托与 Agent Team 任务看板的权衡",
+        "summary": "对比单 Agent 串行、父子委托子智能体以及 Agent Team 共享看板三种协作拓扑的适用边界。",
+        "order": 2,
+        "sourceUpdatedAt": "2026-11-20T15:20:00.000Z",
+        "codeBlocks": 0,
+        "tables": 1,
+        "sourceReferencesAdapted": 0
+      }
+    ]
+  },
+  {
+    "project": "personal-os",
+    "name": "Personal OS",
+    "description": "本地个人事实档案库与多前端展示层的设计实践。",
+    "articles": [
+      {
+        "project": "personal-os",
+        "slug": "personal-os-architecture",
+        "title": "Personal OS：用一份本地 YAML 事实档案驱动主页、博客与 17 页 Slidev 答辩",
+        "summary": "记录如何把分散的证书、成绩证明与答辩 PPT 收敛为本地 YAML 档案，同时供给 Slidev、Astro 与 Next.js Bento 博客。",
+        "order": 1,
+        "sourceUpdatedAt": "2026-11-27T14:00:00.000Z",
+        "codeBlocks": 1,
+        "tables": 1,
+        "sourceReferencesAdapted": 0
+      }
+    ]
+  },
+  {
+    "project": "aic-practice",
+    "name": "AIC 算法竞赛实践",
+    "description": "组合锯切优化与细粒度图像抗噪微调双赛道初赛记录。",
+    "articles": [
+      {
+        "project": "aic-practice",
+        "slug": "aic-2026-practice-notes",
+        "title": "2026 AIC 参赛复盘：棒材组合锯切优化与噪声标签细粒度图像微调记录",
+        "summary": "记录 2026 全球校园人工智能算法精英大赛两条赛道的初赛实践与核验口径。",
+        "order": 1,
+        "sourceUpdatedAt": "2026-11-02T10:15:00.000Z",
+        "codeBlocks": 0,
+        "tables": 1,
+        "sourceReferencesAdapted": 0
+      }
+    ]
+  },
+  {
+    "project": "algorithm-archive",
+    "name": "程序设计竞赛归档",
+    "description": "大一算法竞赛训练与赛场复盘记录。",
+    "articles": [
+      {
+        "project": "algorithm-archive",
+        "slug": "freshman-algorithm-contest-review",
+        "title": "大一算法竞赛年度复盘：从军训操场的 C 语言书到蓝桥杯、百度之星与 ICPC 赛场",
+        "summary": "回顾 2025—2026 大一学年的程序设计竞赛历程与个人/团队赛体会。",
+        "order": 1,
+        "sourceUpdatedAt": "2026-10-28T16:00:00.000Z",
+        "codeBlocks": 0,
+        "tables": 0,
+        "sourceReferencesAdapted": 0
+      }
+    ]
+  }
+]

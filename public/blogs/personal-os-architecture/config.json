@@ -1,0 +1,18 @@
+{
+  "title": "Personal OS：用一份本地 YAML 事实档案驱动主页、博客与 17 页 Slidev 答辩",
+  "tags": [
+    "Personal OS",
+    "Slidev",
+    "Astro",
+    "Next.js",
+    "档案管理"
+  ],
+  "date": "2026-11-27T14:00:00.000Z",
+  "createdAt": "2026-11-27T14:00:00.000Z",
+  "updatedAt": "2026-11-27T14:00:00.000Z",
+  "contentUpdatedAt": "2026-11-27T14:00:00.000Z",
+  "firstPublishedAt": "2026-11-27T14:00:00.000Z",
+  "publishedAt": "2026-11-27T14:00:00.000Z",
+  "summary": "记录如何把分散的证书、成绩单、答辩 PPT 与竞赛截图收敛为单一可核验的本地 YAML 档案库，并同时供给 Slidev 答辩、Astro 极简页与 Bento 博客。",
+  "category": "智能体与工程"
+}

@@ -1,0 +1,18 @@
+{
+  "title": "TaskWatcher 探索（二）：单 Agent、父子委托与 Agent Team 任务看板的权衡",
+  "tags": [
+    "Agent",
+    "多智能体",
+    "Skill",
+    "MCP",
+    "TaskWatcher"
+  ],
+  "date": "2026-11-20T15:20:00.000Z",
+  "createdAt": "2026-11-20T15:20:00.000Z",
+  "updatedAt": "2026-11-20T15:20:00.000Z",
+  "contentUpdatedAt": "2026-11-20T15:20:00.000Z",
+  "firstPublishedAt": "2026-11-20T15:20:00.000Z",
+  "publishedAt": "2026-11-20T15:20:00.000Z",
+  "summary": "结合日常使用 Codex、Skill 与工具调用的体会，对比单 Agent 串行、父子委托子智能体以及 Agent Team 共享看板三种协作拓扑的适用边界。",
+  "category": "智能体与工程"
+}

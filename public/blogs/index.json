@@ -1,0 +1,118 @@
+[
+  {
+    "slug": "personal-os-architecture",
+    "title": "Personal OS：用一份本地 YAML 事实档案驱动主页、博客与 17 页 Slidev 答辩",
+    "tags": [
+      "Personal OS",
+      "Slidev",
+      "Astro",
+      "Next.js",
+      "档案管理"
+    ],
+    "date": "2026-11-27T14:00:00.000Z",
+    "createdAt": "2026-11-27T14:00:00.000Z",
+    "updatedAt": "2026-11-27T14:00:00.000Z",
+    "contentUpdatedAt": "2026-11-27T14:00:00.000Z",
+    "firstPublishedAt": "2026-11-27T14:00:00.000Z",
+    "publishedAt": "2026-11-27T14:00:00.000Z",
+    "summary": "记录如何把分散的证书、成绩单、答辩 PPT 与竞赛截图收敛为单一可核验的本地 YAML 档案库，并同时供给 Slidev 答辩、Astro 极简页与 Bento 博客。",
+    "category": "智能体与工程"
+  },
+  {
+    "slug": "taskwatcher-process-heartbeat",
+    "title": "TaskWatcher 探索（一）：Windows 常驻进程监听与 Heartbeat 双通道回执设计",
+    "tags": [
+      "Agent",
+      "TaskWatcher",
+      "架构设计",
+      "MCP",
+      "Windows"
+    ],
+    "date": "2026-11-24T12:30:00.000Z",
+    "createdAt": "2026-11-24T12:30:00.000Z",
+    "updatedAt": "2026-11-24T12:30:00.000Z",
+    "contentUpdatedAt": "2026-11-24T12:30:00.000Z",
+    "firstPublishedAt": "2026-11-24T12:30:00.000Z",
+    "publishedAt": "2026-11-24T12:30:00.000Z",
+    "summary": "围绕长耗时本地任务与远程训练脚本，探索如何用外部 PID 常驻监听结合周期性 Heartbeat 巡检，把终端等待转化为结构化完成回执。",
+    "category": "智能体与工程"
+  },
+  {
+    "slug": "taskwatcher-agent-topologies",
+    "title": "TaskWatcher 探索（二）：单 Agent、父子委托与 Agent Team 任务看板的权衡",
+    "tags": [
+      "Agent",
+      "多智能体",
+      "Skill",
+      "MCP",
+      "TaskWatcher"
+    ],
+    "date": "2026-11-20T15:20:00.000Z",
+    "createdAt": "2026-11-20T15:20:00.000Z",
+    "updatedAt": "2026-11-20T15:20:00.000Z",
+    "contentUpdatedAt": "2026-11-20T15:20:00.000Z",
+    "firstPublishedAt": "2026-11-20T15:20:00.000Z",
+    "publishedAt": "2026-11-20T15:20:00.000Z",
+    "summary": "结合日常使用 Codex、Skill 与工具调用的体会，对比单 Agent 串行、父子委托子智能体以及 Agent Team 共享看板三种协作拓扑的适用边界。",
+    "category": "智能体与工程"
+  },
+  {
+    "slug": "aic-2026-practice-notes",
+    "title": "2026 AIC 参赛复盘：棒材组合锯切优化与噪声标签细粒度图像微调记录",
+    "tags": [
+      "AIC",
+      "算法竞赛",
+      "组合优化",
+      "深度学习",
+      "Python"
+    ],
+    "date": "2026-11-02T10:15:00.000Z",
+    "createdAt": "2026-11-02T10:15:00.000Z",
+    "updatedAt": "2026-11-02T10:15:00.000Z",
+    "contentUpdatedAt": "2026-11-02T10:15:00.000Z",
+    "firstPublishedAt": "2026-11-02T10:15:00.000Z",
+    "publishedAt": "2026-11-02T10:15:00.000Z",
+    "summary": "记录 2026 全球校园人工智能算法精英大赛两条赛道的初赛实践：离散运筹方向的锯切组合优化（初赛榜单第 3 名）与视觉方向的噪声标签鲁棒微调（初赛榜单第 35 名）。",
+    "category": "算法与竞赛"
+  },
+  {
+    "slug": "freshman-algorithm-contest-review",
+    "title": "大一算法竞赛年度复盘：从军训操场的 C 语言书到蓝桥杯、百度之星与 ICPC 赛场",
+    "tags": [
+      "算法竞赛",
+      "蓝桥杯",
+      "百度之星",
+      "码蹄杯",
+      "ICPC",
+      "C++",
+      "Python"
+    ],
+    "date": "2026-10-28T16:00:00.000Z",
+    "createdAt": "2026-10-28T16:00:00.000Z",
+    "updatedAt": "2026-10-28T16:00:00.000Z",
+    "contentUpdatedAt": "2026-10-28T16:00:00.000Z",
+    "firstPublishedAt": "2026-10-28T16:00:00.000Z",
+    "publishedAt": "2026-10-28T16:00:00.000Z",
+    "summary": "回顾 2025—2026 大一学年的程序设计竞赛历程：从入学军训操场草地上的 C 语言笔记出发，走过省赛、国赛与多站 ICPC / CCPC 线下赛场。",
+    "category": "算法与竞赛"
+  },
+  {
+    "slug": "d2l-and-jyy-os-study-notes",
+    "title": "自主学习札记：跟学 D2L《动手学深度学习》与 JYY 操作系统课的收获",
+    "tags": [
+      "自主学习",
+      "D2L",
+      "操作系统",
+      "JYY",
+      "课程笔记"
+    ],
+    "date": "2026-10-15T11:00:00.000Z",
+    "createdAt": "2026-10-15T11:00:00.000Z",
+    "updatedAt": "2026-10-15T11:00:00.000Z",
+    "contentUpdatedAt": "2026-10-15T11:00:00.000Z",
+    "firstPublishedAt": "2026-10-15T11:00:00.000Z",
+    "publishedAt": "2026-10-15T11:00:00.000Z",
+    "summary": "记录大一课余系统跟学《动手学深度学习》（D2L）与南京大学蒋炎岩老师操作系统课程的思维转变：把黑盒概念还原成状态机与张量计算。",
+    "category": "学习与成长"
+  }
+]

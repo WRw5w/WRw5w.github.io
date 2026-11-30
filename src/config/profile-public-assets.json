@@ -1,0 +1,9 @@
+{
+	"photos": ["class-lab.jpg", "class-textbooks.jpg", "contest-guizhou.jpg", "outreach-volunteer.jpg", "study-military-c.jpg"],
+	"showcase": [
+		"ahc-db-latency.png", "ahc-persona-strategy.png", "ahc-privacy-boundary.png", "ahc-sync-architecture.png",
+		"aic-tracks-summary.png", "algo-guizhou-scene.png", "dp-blind-isolation.png", "dp-hetero-audit.png",
+		"dp-quote-verifier.png", "dp-role-protocol.png", "pos-slidev-cover.png", "tw-agent-topologies.png",
+		"tw-heartbeat-receipt.png", "tw-pid-watcher.png"
+	]
+}

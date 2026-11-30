@@ -1,0 +1,37 @@
+[
+  {
+    "name": "JYY · 南京大学操作系统",
+    "avatar": "/images/blogger/xiaolin-initial.svg",
+    "url": "https://jyywiki.cn/",
+    "description": "蒋炎岩老师的操作系统公开课与讲义网站，把程序与系统统一还原为清晰的状态机视角，自主学习时反复翻阅。",
+    "stars": 5
+  },
+  {
+    "name": "D2L · 动手学深度学习",
+    "avatar": "/images/blogger/josh-comeau-initial.svg",
+    "url": "https://zh.d2l.ai/",
+    "description": "公式推导与可执行代码紧密结合的深度学习开源教材，适合边读边跑实验建立直觉。",
+    "stars": 5
+  },
+  {
+    "name": "OI Wiki",
+    "avatar": "/images/blogger/nanda-initial.svg",
+    "url": "https://oi-wiki.org/",
+    "description": "程序设计竞赛常用算法、数据结构与数学专题的知识库，赛前查漏补缺与整理讲义时常翻。",
+    "stars": 5
+  },
+  {
+    "name": "阮一峰的网络日志",
+    "avatar": "/images/blogger/ruanyifeng-initial.svg",
+    "url": "https://www.ruanyifeng.com/blog/archives.html",
+    "description": "每周更新的科技爱好者周刊与技术科普文章，拓宽工程视野的常驻订阅。",
+    "stars": 5
+  },
+  {
+    "name": "17hwliao 的博客",
+    "avatar": "/images/blogger/huanhao-initial.svg",
+    "url": "https://17hwliao.github.io/17hwliao-blog/",
+    "description": "本站 Bento 卡片界面与 Zenbot 交互架构的灵感与上游参考小站。",
+    "stars": 5
+  }
+]

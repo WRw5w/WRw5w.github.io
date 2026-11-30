@@ -1,0 +1,32 @@
+[
+  {
+    "id": "study-military-c",
+    "uploadedAt": "2025-09-18T16:20:00+08:00",
+    "image": "/images/pictures/resume/study-military-c.jpg",
+    "description": "2025 年 9 月入学军训休息间隙，放在操场草地上的 C 语言书与手写笔记——大学编程与算法训练的起点。"
+  },
+  {
+    "id": "contest-guizhou",
+    "uploadedAt": "2026-09-20T17:45:00+08:00",
+    "image": "/images/pictures/resume/contest-guizhou.jpg",
+    "description": "2026—2027 ICPC 国际大学生程序设计竞赛贵州省赛银奖（总榜第 10 名）颁奖大屏现场。"
+  },
+  {
+    "id": "outreach-volunteer",
+    "uploadedAt": "2026-01-23T14:20:00+08:00",
+    "image": "/images/pictures/resume/outreach-volunteer.jpg",
+    "description": "寒假招生宣传志愿活动现场留影。"
+  },
+  {
+    "id": "class-lab",
+    "uploadedAt": "2026-04-12T21:15:00+08:00",
+    "image": "/images/pictures/resume/class-lab.jpg",
+    "description": "学生工作与算法学习日常：安静下来的空机房全景。"
+  },
+  {
+    "id": "class-textbooks",
+    "uploadedAt": "2026-03-02T13:50:00+08:00",
+    "image": "/images/pictures/resume/class-textbooks.jpg",
+    "description": "担任物联网二班班长日常：新学期清点与分发的教材堆。"
+  }
+]

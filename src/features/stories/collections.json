@@ -1,0 +1,36 @@
+[
+  {
+    "id": "algorithm-journey",
+    "title": "代码与赛场",
+    "subtitle": "从军训草地上的 C 语言书，走到秦皇岛与贵州的算法赛场。",
+    "pictureIds": [
+      "study-military-c",
+      "contest-qinhuangdao",
+      "contest-guizhou"
+    ],
+    "mood": "twenty-two"
+  },
+  {
+    "id": "social-practice",
+    "title": "走出校园的实践",
+    "subtitle": "暑期三下乡、寒假宣讲与政务大厅的 104 小时志愿时光。",
+    "pictureIds": [
+      "rural-share",
+      "rural-team",
+      "outreach-booth",
+      "outreach-volunteer",
+      "gov-service"
+    ],
+    "mood": "only"
+  },
+  {
+    "id": "campus-daily",
+    "title": "机房与班级日常",
+    "subtitle": "空机房里的敲代码时刻，和新学期一摞摞分发出去的教材。",
+    "pictureIds": [
+      "class-lab",
+      "class-textbooks"
+    ],
+    "mood": "loser"
+  }
+]

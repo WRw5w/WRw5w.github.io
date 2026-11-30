@@ -1,0 +1,40 @@
+{
+  "meta": {
+    "title": "张程晰 · Personal OS",
+    "description": "西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。",
+    "username": "张程晰"
+  },
+  "theme": {
+    "colorBrand": "#252525",
+    "colorPrimary": "#202020",
+    "colorSecondary": "#6b6b68",
+    "colorBrandSecondary": "#5d7770",
+    "colorBg": "#fcfcfa",
+    "colorBorder": "#e6e6e1",
+    "colorCard": "#ffffff",
+    "colorArticle": "#ffffff"
+  },
+  "backgroundColors": [],
+  "artImages": [],
+  "currentArtImageId": "",
+  "backgroundImages": [],
+  "currentBackgroundImageId": "",
+  "socialButtons": [
+    {
+      "id": "github",
+      "type": "link",
+      "value": "https://github.com/WRw5w",
+      "label": "github",
+      "order": 1
+    }
+  ],
+  "clockShowSeconds": false,
+  "summaryInContent": false,
+  "isCachePem": false,
+  "hideEditButton": true,
+  "enableCategories": true,
+  "beian": {
+    "text": "",
+    "link": ""
+  }
+}

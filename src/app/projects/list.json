@@ -1,0 +1,111 @@
+[
+  {
+    "slug": "distill-pipeline",
+    "name": "distill_pipeline",
+    "kind": "多智能体盲读与对抗核查管线",
+    "positioning": "三角色职责解耦 · 141 包双线物理盲读 · 零 LLM 确定性引文与越界核验",
+    "description": "面向跨年度 9 声道日常对话与笔记归档构建的多智能体长上下文蒸馏管线：用只增不改文件协议解耦需求、调度与核查三角色，配合 10 个零 LLM Python 确定性校验模块完成假名脱敏、留出集物理剥离、子代理轨迹越界一票否决与异构模型交叉挑刺。",
+    "tags": [
+      "Multi-Agent",
+      "Python",
+      "物理分片隔离",
+      "异构对抗审计"
+    ],
+    "year": 2026,
+    "image": "/images/projects/distill-pipeline.svg",
+    "url": "/projects/distill-pipeline",
+    "github": "https://github.com/WRw5w",
+    "readme": "https://github.com/WRw5w"
+  },
+  {
+    "slug": "ai-help-chat",
+    "name": "AI-Help-Chat",
+    "kind": "多源 IM 实时同步与隐私脱敏辅助引擎",
+    "positioning": "微信 1.56 GB 库读取提速 251 倍 · QQ 归档批事务消峰 · 双遍出网隐私脱敏",
+    "description": "面向日常桌面沟通辅助的本地优先多源 IM 上下文同步与回复策略系统：打通微信 SQLCipher 4 加密库增量快照与 QQ 本地 SQLite WAL 归档服务，将大库热读取从 10.1 秒压至 40.4 毫秒，并在调用大模型前默认执行双遍假名脱敏与服务商密钥指纹校验。",
+    "tags": [
+      "Python",
+      "SQLCipher 4",
+      "SQLite WAL",
+      "PySide6"
+    ],
+    "year": 2026,
+    "image": "/images/projects/ai-help-chat.svg",
+    "url": "/projects/ai-help-chat",
+    "github": "https://github.com/202-TM/ai_help_chat/tree/feat/backend-qq-wechat-sync",
+    "readme": "https://github.com/202-TM/ai_help_chat/blob/feat/backend-qq-wechat-sync/README.md"
+  },
+  {
+    "slug": "taskwatcher",
+    "name": "TaskWatcher",
+    "kind": "智能体架构探索",
+    "positioning": "Windows 进程监听、Heartbeat 回执与多 Agent 协作探索",
+    "description": "围绕长耗时本地任务设计常驻 PID 监听器与 Heartbeat 双通道检查，探索任务结束后的结构化回执交接及多 Agent 架构对比。",
+    "tags": [
+      "Agent",
+      "Windows",
+      "Heartbeat",
+      "架构探索"
+    ],
+    "year": 2026,
+    "image": "/images/projects/taskwatcher.svg",
+    "url": "/projects/taskwatcher",
+    "github": "https://github.com/WRw5w/web-presentation",
+    "readme": "https://github.com/WRw5w/web-presentation"
+  },
+  {
+    "slug": "personal-os",
+    "name": "Personal OS",
+    "kind": "个人数字档案系统",
+    "positioning": "一份本地 YAML 事实库，驱动 Slidev 答辩、Astro 与 Bento 博客",
+    "description": "将证书原件、成绩证明与口径规则结构化归档于本地 resume，自动同步生成 17 页可交互 Slidev 答辩、极简主页与 Bento 个人博客。",
+    "tags": [
+      "Slidev",
+      "Next.js",
+      "Astro",
+      "YAML"
+    ],
+    "year": 2026,
+    "image": "/images/projects/personal-os.svg",
+    "url": "/projects/personal-os",
+    "github": "https://github.com/WRw5w",
+    "readme": "https://github.com/WRw5w"
+  },
+  {
+    "slug": "aic-practice",
+    "name": "AIC 算法竞赛实践",
+    "kind": "组合优化与视觉微调",
+    "positioning": "棒材锯切优化初赛第 3 名 · 噪声标签细粒度图像微调初赛第 35 名",
+    "description": "2026 全球校园人工智能算法精英大赛双赛道实践记录，涵盖工业棒材组合切割方案求解与噪声标签细粒度图像分类微调实验。",
+    "tags": [
+      "Python",
+      "组合优化",
+      "图像微调",
+      "AIC"
+    ],
+    "year": 2026,
+    "image": "/images/projects/aic-practice.svg",
+    "url": "/projects/aic-practice",
+    "github": "https://github.com/WRw5w",
+    "readme": "https://github.com/WRw5w"
+  },
+  {
+    "slug": "algorithm-archive",
+    "name": "程序设计竞赛归档",
+    "kind": "算法训练与赛场记录",
+    "positioning": "蓝桥杯国一 · 百度之星国金 · 码蹄杯国金 · ICPC 省赛银奖与邀请赛铜奖",
+    "description": "整理 2025—2026 学年 Python 与 C/C++ 算法竞赛成果、赛场留影与训练复盘，所有已公开证书预览均由本地档案原件同步。",
+    "tags": [
+      "C/C++",
+      "Python",
+      "ICPC",
+      "蓝桥杯",
+      "百度之星"
+    ],
+    "year": 2026,
+    "image": "/images/projects/algorithm-archive.svg",
+    "url": "/projects/algorithm-archive",
+    "github": "https://github.com/WRw5w",
+    "readme": "https://github.com/WRw5w"
+  }
+]

@@ -1,0 +1,62 @@
+import { useCallback } from 'react'
+import { toast } from 'sonner'
+import { pushBlog } from '../services/push-blog'
+import { deleteBlog } from '../services/delete-blog'
+import { useWriteStore } from '../stores/write-store'
+import { isPrivateKeyBusy, useAuthStore } from '@/hooks/use-auth'
+
+export function usePublish() {
+	const { loading, setLoading, form, cover, images, mode, originalSlug } = useWriteStore()
+	const { isAuth, importPrivateKey, keyStatus } = useAuthStore()
+
+	const onChoosePrivateKey = useCallback(
+		async (file: File) => {
+			await importPrivateKey(file)
+		},
+		[importPrivateKey]
+	)
+
+	const onPublish = useCallback(async () => {
+		try {
+			setLoading(true)
+			await pushBlog({
+				form,
+				cover,
+				images,
+				mode,
+				originalSlug
+			})
+		} catch (err: any) {
+			console.error(err)
+			toast.error(err?.message || '操作失败')
+		} finally {
+			setLoading(false)
+		}
+	}, [form, cover, images, mode, originalSlug, setLoading])
+
+	const onDelete = useCallback(async () => {
+		const targetSlug = originalSlug || form.slug
+		if (!targetSlug) {
+			toast.error('缺少 slug，无法删除')
+			return
+		}
+		try {
+			setLoading(true)
+			await deleteBlog(targetSlug)
+		} catch (err: any) {
+			console.error(err)
+			toast.error(err?.message || '删除失败')
+		} finally {
+			setLoading(false)
+		}
+	}, [form.slug, originalSlug, setLoading])
+
+	return {
+		isAuth,
+		importing: isPrivateKeyBusy(keyStatus),
+		loading,
+		onChoosePrivateKey,
+		onPublish,
+		onDelete
+	}
+}
