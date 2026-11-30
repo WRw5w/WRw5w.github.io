@@ -13,6 +13,7 @@ import { ProjectAdvantages } from '../components/project-advantages'
 import { projectShowcases } from '@/content/project-showcases'
 import projectArticleData from '@/content/project-articles.json'
 import { ProjectArticles } from '../components/project-articles'
+import { CompetitionArchive } from '../components/competition-archive'
 
 const projects: Project[] = projectData
 
@@ -28,6 +29,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 	const { slug } = await params
 	const project = projects.filter(hasProjectDetail).find(item => item.slug === slug)
 	if (!project) notFound()
+	if (slug === 'algorithm-archive') return <CompetitionArchive title={project.name} logo={project.image} />
 	const folder = path.join(process.cwd(), 'src/content/projects', project.slug)
 	const files = await Promise.all([fs.readFile(path.join(folder, 'README.md'), 'utf8'), fs.readFile(path.join(folder, 'source.json'), 'utf8')]).catch(
 		(error: NodeJS.ErrnoException) => {

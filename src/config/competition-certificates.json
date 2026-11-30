@@ -1,0 +1,37 @@
+[
+	{
+		"id": "national-finals",
+		"title": "全国总决赛",
+		"certificates": [
+			{ "id": "lanqiao-national", "name": "蓝桥杯 Python 大学 B 组", "award": "全国总决赛一等奖", "image": "/images/national-awards/lanqiao-national.webp", "width": 814, "height": 1152 },
+			{ "id": "matibei-national", "name": "码蹄杯本科院校赛道", "award": "国赛金奖", "image": "/images/national-awards/matibei-national.webp", "width": 814, "height": 1152 },
+			{ "id": "baidu-national", "name": "百度之星人才专项赛道", "award": "决赛金奖", "image": "/images/national-awards/baidu-national.webp", "width": 1152, "height": 814 }
+		]
+	},
+	{
+		"id": "collegiate-contests",
+		"title": "ICPC、CCPC 与邀请赛",
+		"certificates": [
+			{ "id": "guizhou-team-silver", "name": "ICPC 贵州省赛", "award": "银奖", "image": "/images/competition-certificates/guizhou-team-silver.webp", "width": 1152, "height": 815 },
+			{ "id": "chongqing-icpc-silver", "name": "ICPC 重庆省赛", "award": "银奖", "image": "/images/competition-certificates/chongqing-icpc-silver.webp", "width": 1152, "height": 815 },
+			{ "id": "shenyang-icpc-bronze", "name": "ICPC 沈阳全国邀请赛", "award": "铜奖", "image": "/images/competition-certificates/shenyang-icpc-bronze.webp", "width": 1152, "height": 815 },
+			{ "id": "qinhuangdao-bronze", "name": "CCPC 秦皇岛全国邀请赛", "award": "铜奖", "image": "/images/competition-certificates/qinhuangdao-bronze.webp", "width": 1152, "height": 816 },
+			{ "id": "china-asean-bronze", "name": "中国—东盟国际大学生程序设计大赛", "award": "铜奖", "image": "/images/competition-certificates/china-asean-bronze.webp", "width": 1080, "height": 766 }
+		]
+	},
+	{
+		"id": "regional-contests",
+		"title": "省赛与其他竞赛",
+		"certificates": [
+			{ "id": "lanqiao-cpp-provincial", "name": "蓝桥杯 C/C++ 大学 B 组", "award": "四川赛区一等奖", "image": "/images/competition-certificates/lanqiao-cpp-provincial.webp", "width": 814, "height": 1152 },
+			{ "id": "lanqiao-python-provincial", "name": "蓝桥杯 Python 大学 B 组", "award": "四川赛区一等奖", "image": "/images/competition-certificates/lanqiao-python-provincial.webp", "width": 814, "height": 1152 },
+			{ "id": "matibei-provincial", "name": "码蹄杯本科院校赛道", "award": "四川赛区金奖", "image": "/images/competition-certificates/matibei-provincial.webp", "width": 814, "height": 1152 },
+			{ "id": "baidu-provincial", "name": "百度之星人才专项赛道", "award": "省赛金奖", "image": "/images/competition-certificates/baidu-provincial.webp", "width": 1152, "height": 814 },
+			{ "id": "ladder-team-third", "name": "团体程序设计天梯赛", "award": "四川省团队三等奖", "image": "/images/competition-certificates/ladder-team-third.webp", "width": 875, "height": 1152 },
+			{ "id": "baidu-preliminary", "name": "百度之星", "award": "初赛银奖", "image": "/images/competition-certificates/baidu-preliminary.webp", "width": 1152, "height": 814 },
+			{ "id": "qingyun-first", "name": "青云杯程序设计竞赛", "award": "一等奖", "image": "/images/competition-certificates/qingyun-first.webp", "width": 1152, "height": 864 },
+			{ "id": "nowcoder-summer", "name": "牛客暑期多校训练营", "award": "二等奖", "image": "/images/competition-certificates/nowcoder-summer.webp", "width": 814, "height": 1152 },
+			{ "id": "nowcoder-winter", "name": "牛客寒假算法集训营", "award": "三等奖", "image": "/images/competition-certificates/nowcoder-winter.webp", "width": 814, "height": 1152 }
+		]
+	}
+]

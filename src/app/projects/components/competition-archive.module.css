@@ -1,0 +1,101 @@
+.sections {
+	display: grid;
+	gap: 34px;
+}
+
+.groupHeading {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 10px 16px;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+}
+
+.groupHeading h2 {
+	margin: 0;
+	font-size: 1.25rem;
+	font-weight: 650;
+}
+
+.grid {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px 14px;
+}
+
+.card {
+	min-width: 0;
+	margin: 0;
+}
+
+.imageButton {
+	position: relative;
+	display: grid;
+	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+	place-items: center;
+	width: 100%;
+	aspect-ratio: 4 / 3;
+	padding: clamp(6px, 1.4vw, 16px);
+	cursor: zoom-in;
+}
+
+.grid[data-featured] .imageButton {
+	aspect-ratio: 1;
+}
+
+.imageButton img {
+	display: block;
+	width: 100%;
+	height: 100%;
+	object-fit: contain;
+}
+
+.imageButton:hover {
+	border-color: var(--primary-500);
+}
+
+.expand {
+	position: absolute;
+	right: 6px;
+	bottom: 6px;
+	box-sizing: content-box;
+	padding: 5px;
+	border: 1px solid var(--ui-border);
+	border-radius: var(--ui-control-radius);
+	background: var(--ui-raised);
+	color: var(--ui-text);
+}
+
+.caption {
+	display: grid;
+	gap: 2px;
+	padding-block: 8px 0;
+	line-height: 1.4;
+}
+
+.caption h3 {
+	margin: 0;
+	font: inherit;
+	font-weight: 600;
+}
+
+.caption strong {
+	font-weight: 500;
+	color: var(--color-secondary);
+}
+
+@media (max-width: 680px) {
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 16px 10px;
+	}
+
+	.grid[data-featured] > :last-child {
+		grid-column: 1 / -1;
+	}
+
+	.grid[data-featured] > :last-child .imageButton {
+		aspect-ratio: 3 / 2;
+	}
+}
