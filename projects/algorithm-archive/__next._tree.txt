@@ -2,8 +2,8 @@
 :HL["/_next/static/chunks/2e4lxq9wjah5k.css","style"]
 :HL["/_next/static/chunks/0okwv3o_vqlx9.css","style"]
 :HC["/",""]
-:HL["/images/projects/algorithm-archive.svg","image"]
+:HL["/_next/static/chunks/1mgqy_yqad9i2.css","style"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"algorithm-archive","s":["components","services"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"_J5KM07z-86OyMmLPE8Fw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"qs5NzPRmSYc4Nz2a8cgGA","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
