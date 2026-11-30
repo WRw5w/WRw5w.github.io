@@ -22,9 +22,30 @@
 	flex-wrap: wrap;
 }
 
-.header > div {
+.header > div:first-child {
 	display: grid;
 	gap: 5px;
+}
+
+.headerActions {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.previewSwitch {
+	min-height: 44px;
+	padding-inline: 12px;
+	border: 1px solid var(--award-rule);
+	border-radius: 5px;
+	color: var(--award-ink);
+	font-size: 0.85rem;
+	cursor: pointer;
+}
+
+.previewSwitch[aria-pressed='true'] {
+	background: var(--award-gold);
+	color: #20141a;
 }
 
 .context {
@@ -117,6 +138,7 @@
 
 .stage:focus-visible,
 .archiveLink:focus-visible,
+.previewSwitch:focus-visible,
 .close:focus-visible {
 	outline: 2px solid #efc68b;
 	outline-offset: 3px;

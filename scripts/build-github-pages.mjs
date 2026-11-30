@@ -76,7 +76,7 @@ write(
 	`export default {
  output:'export',basePath:${JSON.stringify(basePath)},trailingSlash:true,
  images:{unoptimized:true},devIndicators:false,reactCompiler:true,
- env:${JSON.stringify({ NEXT_PUBLIC_SITE_URL: siteUrl, NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_PROFILE_PAGES: profilePages ? '1' : '0' })},
+ env:${JSON.stringify({ NEXT_PUBLIC_SITE_URL: siteUrl, NEXT_PUBLIC_BASE_PATH: basePath, NEXT_PUBLIC_PROFILE_PAGES: profilePages ? '1' : '0', NEXT_PUBLIC_PRIVATE_AWARDS_PREVIEW: '0' })},
  turbopack:{root:process.env.PAGES_BUILD_ROOT || process.cwd(),rules:{'*.svg':{loaders:['@svgr/webpack'],as:'*.js'}}}
 }\n`
 )

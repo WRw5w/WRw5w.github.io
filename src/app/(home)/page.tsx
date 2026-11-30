@@ -32,11 +32,11 @@ const STACK_GROUPS = [
 	},
 	{
 		group: 'AI 与系统学习 · LEARNING',
-		items: ['D2L 动手学深度学习', 'JYY 操作系统', '噪声标签鲁棒微调', '远程服务器训练']
+		items: ['JYY 生成式软件工程', 'D2L 动手学深度学习', 'JYY 操作系统', '噪声标签鲁棒微调']
 	},
 	{
-		group: 'Personal OS · TOOLING',
-		items: ['Next.js 16', 'React 19', 'Astro', 'Slidev', 'GitHub', 'LaTeX']
+		group: '个人工具 · TOOLING',
+		items: ['Codex', 'Antigravity', 'WSL2']
 	}
 ]
 
