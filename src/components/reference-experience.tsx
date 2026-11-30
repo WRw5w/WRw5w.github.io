@@ -21,7 +21,7 @@ export function ReferenceBackLink() {
 	const path = usePathname()
 	return (
 		<span className='btn-shell btn-shell--flat reference-back' style={BUTTON_FRAME as CSSProperties}>
-			<Link href={backTarget(path)} className='btn--ns btn-chrome'>
+			<Link href={backTarget(path)} className='btn--ns btn-chrome' data-skip-loader>
 				Back
 			</Link>
 		</span>
@@ -115,14 +115,12 @@ export function ReferenceExperience() {
 			window.dispatchEvent(new Event('grid:reveal-start'))
 			const completed = await animate(0, 0.25, spread)
 			if (!completed || disposed) return
-			layer.style.pointerEvents = 'none'
 			document.documentElement.classList.add('grid-revealed')
 			window.dispatchEvent(new Event('grid:revealed'))
 			navigating = false
 		}
 		const cover = async () => {
 			document.documentElement.classList.remove('grid-revealed')
-			layer.style.pointerEvents = 'all'
 			return animate(1, 0.2, 0.35)
 		}
 		controller.current = {
