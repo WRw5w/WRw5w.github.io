@@ -10,7 +10,7 @@ const awards = [
 	{
 		id: 'lanqiao-national',
 		name: '蓝桥杯',
-		track: 'Python 程序设计 · 大学 B 组',
+		track: 'Python · 大学 B 组',
 		level: '全国总决赛一等奖',
 		image: '/images/national-awards/lanqiao-national.webp',
 		width: 814,
