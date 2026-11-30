@@ -300,7 +300,7 @@ const projectGuides: Record<string, PageGuide> = {
 	},
 	'algorithm-archive': {
 		title: '聊聊程序设计竞赛归档',
-		greeting: '这里收录了 2025—2026 学年的竞赛奖状和获奖照片。点开可以放大查看。',
+		greeting: '上方是主要奖项和获奖照片，答辩里的证书集中陈列在页面下方。',
 		choices: [
 			{ id: 'national', label: '有哪些核心国家级奖项？', text: '包含第十七届蓝桥杯 Python 大学 B 组全国一等奖、第 22 届百度之星决赛人才专项赛道金奖，以及第八届码蹄杯本科院校赛道国赛金奖。' },
 			{ id: 'icpc', label: '团队赛战绩如何？', text: '获 ICPC 贵州省赛银奖（总榜第 10 名）、ICPC 重庆省赛银奖，以及 ICPC 沈阳、CCPC 秦皇岛、中国—东盟桂林三站铜奖。', motion: 'happyNod' },

@@ -12,9 +12,9 @@
 		"id": "collegiate-contests",
 		"title": "ICPC、CCPC 与邀请赛",
 		"certificates": [
-			{ "id": "guizhou-team-silver", "name": "ICPC 贵州省赛", "award": "银奖", "image": "/images/pictures/resume/contest-guizhou.jpg", "width": 834, "height": 453, "photo": true },
+			{ "id": "guizhou-team-silver", "name": "ICPC 贵州省赛", "award": "银奖", "image": "/images/competition-certificates/guizhou-team-silver.webp", "width": 1152, "height": 815, "awardPhoto": { "image": "/images/pictures/resume/contest-guizhou.jpg", "width": 834, "height": 453 } },
 			{ "id": "chongqing-icpc-silver", "name": "ICPC 重庆省赛", "award": "银奖", "image": "/images/competition-certificates/chongqing-icpc-silver.webp", "width": 1152, "height": 815, "awardPhoto": { "image": "/images/competition-photos/chongqing-award.webp", "width": 1280, "height": 960 } },
-			{ "id": "shenyang-icpc-bronze", "name": "ICPC 沈阳全国邀请赛", "award": "铜奖", "image": "/images/competition-photos/shenyang-award.webp", "width": 1280, "height": 960, "photo": true },
+			{ "id": "shenyang-icpc-bronze", "name": "ICPC 沈阳全国邀请赛", "award": "铜奖", "image": "/images/competition-certificates/shenyang-icpc-bronze.webp", "width": 1152, "height": 815, "awardPhoto": { "image": "/images/competition-photos/shenyang-award.webp", "width": 1280, "height": 960 } },
 			{ "id": "qinhuangdao-bronze", "name": "CCPC 秦皇岛全国邀请赛", "award": "铜奖", "image": "/images/competition-certificates/qinhuangdao-bronze.webp", "width": 1152, "height": 816, "awardPhoto": { "image": "/images/competition-photos/qinhuangdao-award.webp", "width": 1280, "height": 960 } },
 			{ "id": "china-asean-bronze", "name": "中国—东盟国际大学生程序设计大赛", "award": "铜奖", "image": "/images/competition-certificates/china-asean-bronze.webp", "width": 1080, "height": 766, "awardPhoto": { "image": "/images/competition-photos/china-asean-award.webp", "width": 1280, "height": 960 } }
 		]
@@ -32,6 +32,15 @@
 			{ "id": "qingyun-first", "name": "青云杯程序设计竞赛", "award": "一等奖", "image": "/images/competition-certificates/qingyun-first.webp", "width": 1152, "height": 864 },
 			{ "id": "nowcoder-summer", "name": "牛客暑期多校训练营", "award": "二等奖", "image": "/images/competition-certificates/nowcoder-summer.webp", "width": 814, "height": 1152 },
 			{ "id": "nowcoder-winter", "name": "牛客寒假算法集训营", "award": "三等奖", "image": "/images/competition-certificates/nowcoder-winter.webp", "width": 814, "height": 1152 }
+		]
+	},
+	{
+		"id": "supplemental-certificates",
+		"certificates": [
+			{ "id": "scholarship-first", "name": "西南石油大学", "award": "优秀学生一等奖学金", "image": "/images/competition-certificates/scholarship-first.webp", "width": 1152, "height": 864 },
+			{ "id": "future-computing", "name": "未来计算杯", "award": "谷歌创意香蕉奖", "image": "/images/competition-certificates/future-computing.webp", "width": 1152, "height": 864 },
+			{ "id": "csp-result", "name": "CCF CSP", "award": "认证成绩", "image": "/images/competition-certificates/csp-result.webp", "width": 891, "height": 1152 },
+			{ "id": "one-star-volunteer", "name": "四川青年志愿者", "award": "一星级证书", "image": "/images/competition-certificates/one-star-volunteer.webp", "width": 802, "height": 1152 }
 		]
 	}
 ]

@@ -65,8 +65,22 @@
 	scroll-snap-type: x proximity;
 }
 
-.wall[data-two-rows] {
-	grid-template-rows: repeat(2, auto);
+.gallery {
+	display: grid;
+	gap: 6px;
+}
+
+.galleryRow {
+	display: flex;
+	gap: inherit;
+	align-items: flex-start;
+}
+
+.galleryRow img {
+	display: block;
+	flex-basis: 0;
+	min-width: 0;
+	height: auto;
 }
 
 .expand {
@@ -110,5 +124,21 @@
 @media (max-width: 680px) {
 	.wall {
 		grid-auto-columns: minmax(128px, 40vw);
+	}
+
+	.gallery {
+		display: block;
+		columns: 3;
+		column-gap: 5px;
+	}
+
+	.galleryRow {
+		display: contents;
+	}
+
+	.galleryRow img {
+		width: 100%;
+		margin-bottom: 5px;
+		break-inside: avoid;
 	}
 }

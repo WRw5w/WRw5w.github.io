@@ -11,21 +11,27 @@ type Certificate = AwardImage & {
 	id: string
 	name: string
 	award: string
-	photo?: boolean
 	awardPhoto?: AwardImage
 }
 type Preview = { certificate: Certificate; kind: 'photo' | 'certificate' }
 
+const [national, collegiate, regional, supplemental] = certificateGroups
+const galleryRows: Certificate[][] = [
+	collegiate.certificates,
+	[...national.certificates, ...supplemental.certificates.slice(0, 2)],
+	regional.certificates.slice(0, 6),
+	[...regional.certificates.slice(6), ...supplemental.certificates.slice(2)],
+]
 const privatePreview = process.env.NEXT_PUBLIC_PRIVATE_AWARDS_PREVIEW === '1' && process.env.NEXT_PUBLIC_PROFILE_PAGES !== '1'
 
 export function CompetitionArchive({ title, logo }: { title: string; logo: string }) {
 	const [selected, setSelected] = useState<Preview | null>(null)
 	const [showOriginals, setShowOriginals] = useState(privatePreview)
 	const close = () => setSelected(null)
+	const certificateImage = (certificate: Certificate) => privatePreview && showOriginals ? `/api/local-certificates/${certificate.id}` : certificate.image
 	const media = (certificate: Certificate, kind: Preview['kind']) => {
-		if (kind === 'photo') return { ...(certificate.awardPhoto ?? certificate), label: '获奖照片' }
-		const image = privatePreview && showOriginals ? `/api/local-certificates/${certificate.id}` : certificate.image
-		return { ...certificate, image, label: '获奖证书' }
+		if (kind === 'photo' && certificate.awardPhoto) return { ...certificate.awardPhoto, label: '获奖照片' }
+		return { ...certificate, image: certificateImage(certificate), label: '获奖证书' }
 	}
 	const preview = selected && media(selected.certificate, selected.kind)
 
@@ -38,7 +44,7 @@ export function CompetitionArchive({ title, logo }: { title: string; logo: strin
 				<h1>{title}</h1>
 			</header>
 			<div className={styles.sections}>
-				{certificateGroups.map(({ id, title: groupTitle, certificates }, groupIndex) => (
+				{[national, collegiate].map(({ id, title: groupTitle, certificates }, groupIndex) => (
 					<section key={id} aria-labelledby={id}>
 						<div className={styles.groupHeading}>
 							<h2 id={id} className='ui-section-heading'>{groupTitle}</h2>
@@ -48,9 +54,9 @@ export function CompetitionArchive({ title, logo }: { title: string; logo: strin
 								</button>
 							)}
 						</div>
-						<div className={styles.wall} data-featured={groupIndex === 0 || undefined} data-two-rows={certificates.length > 5 || undefined}>
+						<div className={styles.wall} data-featured={groupIndex === 0 || undefined}>
 							{certificates.map((certificate: Certificate) => {
-								const isPhoto = Boolean(certificate.photo || certificate.awardPhoto)
+								const isPhoto = Boolean(certificate.awardPhoto)
 								const kind = isPhoto ? 'photo' : 'certificate'
 								const thumbnail = media(certificate, kind)
 								return (
@@ -70,6 +76,22 @@ export function CompetitionArchive({ title, logo }: { title: string; logo: strin
 						</div>
 					</section>
 				))}
+				<section aria-labelledby='certificate-gallery'>
+					<div className={styles.groupHeading}>
+						<h2 id='certificate-gallery' className='ui-section-heading'>证书陈列</h2>
+					</div>
+					<div className={styles.gallery}>
+						{galleryRows.map(row => (
+							<div className={styles.galleryRow} key={row[0].id}>
+								{row.map(certificate => (
+									<img key={certificate.id} src={certificateImage(certificate)}
+										alt={`${certificate.name} ${certificate.award}`} width={certificate.width} height={certificate.height}
+										style={{ flexGrow: certificate.width / certificate.height }} loading='lazy' decoding='async' />
+								))}
+							</div>
+						))}
+					</div>
+				</section>
 			</div>
 			<DialogModal open={selected !== null} onClose={close} className='gallery-lightbox' ariaLabel={selected ? `${selected.certificate.name} ${selected.certificate.award}` : '奖项预览'}>
 				{selected && preview && (
