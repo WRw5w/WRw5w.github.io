@@ -22,15 +22,10 @@
 	font-weight: 650;
 }
 
-.grid {
-	display: grid;
-	grid-template-columns: repeat(3, minmax(0, 1fr));
-	gap: 20px 14px;
-}
-
 .card {
 	min-width: 0;
 	margin: 0;
+	scroll-snap-align: start;
 }
 
 .imageButton {
@@ -39,39 +34,28 @@
 	grid-template: minmax(0, 1fr) / minmax(0, 1fr);
 	place-items: center;
 	width: 100%;
-	aspect-ratio: 4 / 3;
-	padding: clamp(6px, 1.4vw, 16px);
+	height: clamp(118px, 15vw, 156px);
+	padding: 4px;
 	cursor: zoom-in;
 }
 
-.grid[data-featured] .imageButton {
-	aspect-ratio: 1;
+.wall[data-featured] .imageButton {
+	height: clamp(152px, 23vw, 254px);
 }
 
 .imageButton img {
 	display: block;
-	width: 100%;
-	height: 100%;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
 	object-fit: contain;
-}
-
-.imageButton:hover {
-	border-color: var(--primary-500);
-}
-
-.imageButton[data-photo] {
-	padding: 0;
-	overflow: hidden;
-}
-
-.imageButton[data-photo] img {
-	object-fit: cover;
 }
 
 .wall {
 	display: grid;
 	grid-auto-flow: column;
-	grid-template-rows: repeat(2, auto);
+	grid-template-rows: auto;
 	grid-auto-columns: minmax(126px, 1fr);
 	gap: 16px 10px;
 	margin-top: 6px;
@@ -81,36 +65,14 @@
 	scroll-snap-type: x proximity;
 }
 
-.wall .card {
-	scroll-snap-align: start;
-}
-
-.wall .imageButton {
-	aspect-ratio: auto;
-	height: clamp(118px, 15vw, 156px);
-	padding: 4px;
-}
-
-.wall .imageButton img {
-	width: auto;
-	height: auto;
-	max-width: 100%;
-	max-height: 100%;
-}
-
-.wall .caption {
-	font-size: 0.875rem;
-}
-
-.wall .expand {
-	right: 3px;
-	bottom: 3px;
+.wall[data-two-rows] {
+	grid-template-rows: repeat(2, auto);
 }
 
 .expand {
 	position: absolute;
-	right: 6px;
-	bottom: 6px;
+	right: 3px;
+	bottom: 3px;
 	box-sizing: content-box;
 	padding: 5px;
 	border: 1px solid var(--ui-border);
@@ -124,6 +86,7 @@
 	gap: 2px;
 	padding-block: 8px 0;
 	line-height: 1.4;
+	font-size: 0.875rem;
 }
 
 .caption h3 {
@@ -137,20 +100,14 @@
 	color: var(--color-secondary);
 }
 
+.previewActions {
+	display: flex;
+	align-items: center;
+	flex-shrink: 0;
+	gap: 8px;
+}
+
 @media (max-width: 680px) {
-	.grid {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
-		gap: 16px 10px;
-	}
-
-	.grid[data-featured] > :last-child {
-		grid-column: 1 / -1;
-	}
-
-	.grid[data-featured] > :last-child .imageButton {
-		aspect-ratio: 3 / 2;
-	}
-
 	.wall {
 		grid-auto-columns: minmax(128px, 40vw);
 	}

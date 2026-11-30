@@ -7,15 +7,20 @@ import { DialogModal } from '@/components/dialog-modal'
 import styles from './competition-archive.module.css'
 
 type Certificate = (typeof certificateGroups)[number]['certificates'][number]
+type Preview = { certificate: Certificate; kind: 'photo' | 'certificate' }
 
 const privatePreview = process.env.NEXT_PUBLIC_PRIVATE_AWARDS_PREVIEW === '1' && process.env.NEXT_PUBLIC_PROFILE_PAGES !== '1'
-const mediaLabel = (entry: Certificate) => entry.photo ? '获奖照片' : '获奖证书'
 
 export function CompetitionArchive({ title, logo }: { title: string; logo: string }) {
-	const [selected, setSelected] = useState<Certificate | null>(null)
+	const [selected, setSelected] = useState<Preview | null>(null)
 	const [showOriginals, setShowOriginals] = useState(privatePreview)
 	const close = () => setSelected(null)
-	const source = (certificate: Certificate) => privatePreview && showOriginals && !certificate.photo ? `/api/local-certificates/${certificate.id}` : certificate.image
+	const media = (certificate: Certificate, kind: Preview['kind']) => {
+		if (kind === 'photo') return { ...(certificate.awardPhoto ?? certificate), label: '获奖照片' }
+		const image = privatePreview && showOriginals ? `/api/local-certificates/${certificate.id}` : certificate.image
+		return { ...certificate, image, label: '获奖证书' }
+	}
+	const preview = selected && media(selected.certificate, selected.kind)
 
 	return (
 		<article className='project-detail'>
@@ -36,33 +41,45 @@ export function CompetitionArchive({ title, logo }: { title: string; logo: strin
 								</button>
 							)}
 						</div>
-						<div className={id === 'regional-contests' ? styles.wall : styles.grid} data-featured={groupIndex === 0 || undefined}>
-							{certificates.map(certificate => (
-								<figure className={styles.card} key={certificate.id}>
-									<button type='button' data-ui-surface={id === 'regional-contests' ? undefined : 'well'} data-photo={certificate.photo || undefined}
-										className={styles.imageButton} onClick={() => setSelected(certificate)} aria-label={`放大查看${certificate.name} ${certificate.award} ${mediaLabel(certificate)}`}>
-										<img src={source(certificate)} alt='' width={certificate.width} height={certificate.height} loading={groupIndex === 0 ? 'eager' : 'lazy'} />
-										<Maximize2 className={styles.expand} size={16} aria-hidden='true' />
-									</button>
-									<figcaption className={styles.caption}>
-										<h3>{certificate.name}</h3>
-										<strong>{certificate.award}</strong>
-									</figcaption>
-								</figure>
-							))}
+						<div className={styles.wall} data-featured={groupIndex === 0 || undefined} data-two-rows={certificates.length > 5 || undefined}>
+							{certificates.map(certificate => {
+								const isPhoto = Boolean(certificate.photo || certificate.awardPhoto)
+								const kind = isPhoto ? 'photo' : 'certificate'
+								const thumbnail = media(certificate, kind)
+								return (
+									<figure className={styles.card} key={certificate.id}>
+										<button type='button' data-photo={isPhoto || undefined}
+											className={styles.imageButton} onClick={() => setSelected({ certificate, kind })} aria-label={`放大查看${certificate.name} ${certificate.award} ${thumbnail.label}`}>
+											<img src={thumbnail.image} alt='' width={thumbnail.width} height={thumbnail.height} loading={groupIndex === 0 ? 'eager' : 'lazy'} />
+											<Maximize2 className={styles.expand} size={16} aria-hidden='true' />
+										</button>
+										<figcaption className={styles.caption}>
+											<h3>{certificate.name}</h3>
+											<strong>{certificate.award}</strong>
+										</figcaption>
+									</figure>
+								)
+							})}
 						</div>
 					</section>
 				))}
 			</div>
-			<DialogModal open={selected !== null} onClose={close} className='gallery-lightbox' ariaLabel={selected ? `${selected.name} ${selected.award}` : '证书预览'}>
-				{selected && (
+			<DialogModal open={selected !== null} onClose={close} className='gallery-lightbox' ariaLabel={selected ? `${selected.certificate.name} ${selected.certificate.award}` : '奖项预览'}>
+				{selected && preview && (
 					<>
 						<div className='gallery-lightbox-header'>
-							<strong>{selected.name} · {selected.award}</strong>
-							<button type='button' className='icon-button' onClick={close} aria-label='关闭证书预览' autoFocus><X size={20} /></button>
+							<strong>{selected.certificate.name} · {selected.certificate.award}</strong>
+							<div className={styles.previewActions}>
+								{selected.certificate.awardPhoto && (
+									<button type='button' className='button-light' onClick={() => setSelected({ certificate: selected.certificate, kind: selected.kind === 'photo' ? 'certificate' : 'photo' })}>
+										{selected.kind === 'photo' ? '查看证书' : '查看照片'}
+									</button>
+								)}
+								<button type='button' className='icon-button' onClick={close} aria-label='关闭奖项预览' autoFocus><X size={20} /></button>
+							</div>
 						</div>
 						<div className='gallery-lightbox-image'>
-							<img src={source(selected)} alt={`${selected.name} ${selected.award} ${mediaLabel(selected)}`} width={selected.width} height={selected.height} />
+							<img src={preview.image} alt={`${selected.certificate.name} ${selected.certificate.award} ${preview.label}`} width={preview.width} height={preview.height} />
 						</div>
 					</>
 				)}
