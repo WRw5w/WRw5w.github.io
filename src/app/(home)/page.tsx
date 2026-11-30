@@ -18,12 +18,13 @@ import { MiniWireframeGlobe, ParquetWaveGrid, RippleTrailGrid, WavePatternGrid }
 import { TimeZoneBentoCard } from '@/features/bento/timezone-card'
 import { ZenbotTurntable } from '@/features/zenbot/zenbot-turntable'
 import { PixelGithubIcon, PixelHeartButton, PixelLaughIcon } from '@/features/zenbot/pixel-icons'
+import { NationalAwards } from './national-awards'
 import styles from './home.module.css'
 
 const STACK_GROUPS = [
 	{
 		group: '算法与程序设计 · ALGORITHM',
-		items: ['Python', 'C / C++', '数据结构与图论', 'ICPC 铜牌', '蓝桥杯国一', '百度之星金奖', '码蹄杯金奖']
+		items: ['Python', 'C / C++', '数据结构与图论', 'ICPC 铜牌']
 	},
 	{
 		group: '智能体工程探索 · AGENT',
@@ -90,6 +91,7 @@ export default function Home() {
 
 	return (
 		<div className={styles.bentoPage}>
+			<NationalAwards />
 			<section ref={gridRef} className={styles.bentoGrid} aria-label='个人主页 Bento 概览'>
 				{/* 1. Intro Card (col-span-3 row-span-4) + Rotating Zenbot Turntable */}
 				<BentoCard className={styles.cellIntro}>
@@ -100,9 +102,9 @@ export default function Home() {
 									<img src={authorAvatar} alt={`${siteContent.meta.username} 头像`} width={28} height={28} className={styles.miniAvatar} />
 									<span className={styles.welcomeTag}>PERSONAL OS · ARCHIVE &amp; LAB</span>
 								</div>
-								<h1 className={styles.heroTitle}>
+								<h2 className={styles.heroTitle}>
 									你好，我是 <span>{siteContent.meta.username}</span>
-								</h1>
+								</h2>
 								<p className={styles.heroLead}>
 									{profile.school} · {profile.major} {profile.cohort}本科生（年级专业 GPA 排名{' '}
 									<strong>
@@ -111,7 +113,7 @@ export default function Home() {
 									，综测专业第 {profile.comprehensiveRank} 名）。探索 <strong>智能体系统架构</strong>，也打 <strong>程序设计竞赛</strong>。
 								</p>
 								<p className={styles.heroSub}>
-									这里连接本地 <strong>resume 个人档案</strong>、<strong>{totalArticles} 篇复盘笔记</strong>、TaskWatcher 架构探索、蓝桥杯国一 / 百度之星国金 / 码蹄杯国金记录与 17 页 Slidev 答辩。右侧的 <strong>Zenbot</strong> 可以拖动旋转，也能点右下角找她导览。
+									这里收录 <strong>{totalArticles} 篇复盘笔记</strong>、TaskWatcher 架构探索和学习档案。右侧的 <strong>Zenbot</strong> 可以拖动旋转，也可以请她带你逛本站。
 								</p>
 							</div>
 

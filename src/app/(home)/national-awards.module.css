@@ -1,0 +1,225 @@
+.awards {
+	--award-ink: #fcf1dd;
+	--award-gold: #efc68b;
+	--award-rule: #ddad6e42;
+	display: grid;
+	gap: clamp(18px, 2.5vw, 28px);
+	padding: clamp(18px, 3.1vw, 36px);
+	color: var(--award-ink);
+	background:
+		radial-gradient(ellipse at 14% 0%, #71352850, transparent 56%),
+		linear-gradient(135deg, #25191c, #141116 80%);
+	border: 1px solid var(--award-rule);
+	border-radius: 14px;
+	box-shadow: 0 18px 46px #0004;
+}
+
+.header {
+	display: flex;
+	align-items: end;
+	justify-content: space-between;
+	gap: 12px 20px;
+	flex-wrap: wrap;
+}
+
+.header > div {
+	display: grid;
+	gap: 5px;
+}
+
+.context {
+	color: var(--award-gold);
+	font-size: 0.79rem;
+	font-weight: 650;
+	letter-spacing: 0.09em;
+}
+
+.title {
+	font-family: 'Noto Serif CJK SC', 'Source Han Serif SC', 'STSong', 'Songti SC', SimSun, serif;
+	font-size: clamp(2rem, 5vw, 3.65rem);
+	font-weight: 750;
+	letter-spacing: 0.035em;
+	line-height: 1.13;
+}
+
+.archiveLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	min-height: 44px;
+	color: var(--award-gold);
+	font-size: 0.85rem;
+	white-space: nowrap;
+}
+
+.archiveLink:hover {
+	color: var(--award-ink);
+}
+
+.gallery {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(10px, 1.8vw, 20px);
+}
+
+.card {
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+	min-width: 0;
+	margin: 0;
+}
+
+.stage {
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	height: clamp(155px, 45vw, 242px);
+	padding: 12px;
+	border: 1px solid var(--award-rule);
+	border-radius: 5px;
+	background:
+		radial-gradient(ellipse at 50% 39%, #8c524c54, transparent 77%),
+		#23191e;
+	cursor: zoom-in;
+}
+
+.paper {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: 100%;
+	outline: 1px solid #f1debfbd;
+	box-shadow: 3px 5px 0 #dabb8d38, 0 12px 25px #0b050ac2;
+	transition: transform 180ms ease;
+}
+
+.stage:hover .paper {
+	transform: translateY(-3px);
+}
+
+.expand {
+	position: absolute;
+	display: grid;
+	place-items: center;
+	right: 7px;
+	bottom: 7px;
+	width: 30px;
+	height: 30px;
+	border: 1px solid var(--award-rule);
+	border-radius: 4px;
+	background: #171217e8;
+	color: var(--award-ink);
+}
+
+.stage:focus-visible,
+.archiveLink:focus-visible,
+.close:focus-visible {
+	outline: 2px solid #efc68b;
+	outline-offset: 3px;
+}
+
+.caption {
+	display: grid;
+	align-content: start;
+	gap: 3px;
+	padding: 1px 0 3px;
+}
+
+.caption h2 {
+	font-size: clamp(1rem, 2.3vw, 1.4rem);
+	font-weight: 730;
+	line-height: 1.25;
+}
+
+.caption strong {
+	color: var(--award-gold);
+	font-size: clamp(0.8rem, 1.7vw, 1.02rem);
+}
+
+.caption p {
+	color: #d4bfb3;
+	font-size: 0.75rem;
+	line-height: 1.4;
+}
+
+.card[data-format='landscape'] {
+	grid-column: 1 / -1;
+}
+
+.card[data-format='landscape'] .stage {
+	height: clamp(154px, 47vw, 274px);
+}
+
+.preview {
+	width: min(900px, 100%);
+	padding: clamp(12px, 2.1vw, 24px);
+}
+
+.previewHeader {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 10px;
+	margin-bottom: 10px;
+}
+
+.previewHeader h2 {
+	margin: 0;
+	font-size: clamp(0.94rem, 2vw, 1.25rem);
+}
+
+.close {
+	display: grid;
+	place-items: center;
+	flex: none;
+	width: 44px;
+	height: 44px;
+	border-radius: 6px;
+	background: var(--ui-well, var(--surface-soft));
+	cursor: pointer;
+}
+
+.previewImage {
+	display: block;
+	width: auto;
+	height: auto;
+	max-width: 100%;
+	max-height: min(73dvh, 1152px);
+	margin-inline: auto;
+	object-fit: contain;
+}
+
+@media (min-width: 760px) {
+	.gallery {
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.45fr);
+	}
+	.card[data-format='landscape'] {
+		grid-column: auto;
+	}
+	.stage,
+	.card[data-format='landscape'] .stage {
+		height: clamp(235px, 28vw, 325px);
+		padding: clamp(14px, 2vw, 24px);
+	}
+	.caption {
+		grid-template-columns: 1fr auto;
+		align-items: baseline;
+		gap: 4px 8px;
+	}
+	.caption p {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.paper {
+		transition: none;
+	}
+	.stage:hover .paper {
+		transform: none;
+	}
+}
