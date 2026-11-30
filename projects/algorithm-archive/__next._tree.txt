@@ -6,4 +6,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"algorithm-archive","s":["components","services"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"ZvCGMdFGMHeu7frcwCkXw","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"TmuOLzLFdqjN-0zI9_1N7","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
