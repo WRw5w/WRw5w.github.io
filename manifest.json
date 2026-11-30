@@ -1,0 +1,19 @@
+{
+	"short_name": "Personal OS",
+	"name": "张程晰 · Personal OS",
+	"start_url": ".",
+	"form_factor": "wide",
+	"icons": [
+		{
+			"src": "/favicon.png",
+			"sizes": "64x64",
+			"type": "image/png"
+		},
+		{
+			"src": "/images/site-icon-pixel.png",
+			"sizes": "256x256",
+			"type": "image/png"
+		}
+	],
+	"display": "standalone"
+}

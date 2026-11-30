@@ -1,0 +1,18 @@
+{
+  "title": "TaskWatcher 探索（一）：Windows 常驻进程监听与 Heartbeat 双通道回执设计",
+  "tags": [
+    "Agent",
+    "TaskWatcher",
+    "架构设计",
+    "MCP",
+    "Windows"
+  ],
+  "date": "2026-11-24T12:30:00.000Z",
+  "createdAt": "2026-11-24T12:30:00.000Z",
+  "updatedAt": "2026-11-24T12:30:00.000Z",
+  "contentUpdatedAt": "2026-11-24T12:30:00.000Z",
+  "firstPublishedAt": "2026-11-24T12:30:00.000Z",
+  "publishedAt": "2026-11-24T12:30:00.000Z",
+  "summary": "围绕长耗时本地任务与远程训练脚本，探索如何用外部 PID 常驻监听结合周期性 Heartbeat 巡检，把终端等待转化为结构化完成回执。",
+  "category": "智能体与工程"
+}

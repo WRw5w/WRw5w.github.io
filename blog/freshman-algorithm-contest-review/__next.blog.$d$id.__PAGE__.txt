@@ -1,0 +1,86 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/147ocdo19bmgp.js"
+4:"/_next/static/chunks/0x2duq2tt0742.js"
+5:"/_next/static/chunks/0hmjkfdyljffh.js"
+6:"/_next/static/chunks/3obq19721kozc.js"
+7:"/_next/static/chunks/3tqizzaxnnuyk.js"
+8:I[11684,["$3","$4","$5","$6","$7"],"default"]
+9:I[78919,["$3","$4","$5","$6","$7"],"default"]
+10:"/_next/static/chunks/0l4uz2mvbpers.js"
+11:"/_next/static/chunks/30_-icm61t6vs.js"
+12:"/_next/static/chunks/30kyhtre3rm0p.js"
+13:"/_next/static/chunks/39p44tmv06ylt.js"
+14:"BlogArticleClient"
+15:I[63352,["$3","$4","$5","$6","$7","$10","$11","$12","$13"],"$14"]
+1e:"ViewportBoundary"
+1f:I[75921,["$3","$4","$5","$6","$7"],"$1e"]
+20:"MetadataBoundary"
+21:I[75921,["$3","$4","$5","$6","$7"],"$20"]
+22:"$Sreact.suspense"
+b:X
+b:C
+c:X
+16:T97c,## 起点：军训操场草地上的那本 C 语言书
+
+翻看相册里留着的第一张学习照片，还是 2025 年 9 月刚入学军训休息时，放在操场草地上的 C 语言教材和手写笔记。那时候还没有系统的竞赛模板库，只是单纯觉得把一道题的边界情况推清楚、看到评测通过的瞬间很有成就感。
+
+## 2025—2026 赛场足迹整理
+
+大一这一年里，我同时用 **Python** 和 **C/C++** 参加了个人赛与三人团队赛，按个人档案已核验的证书记录整理如下：
+
+### 全国总决赛与国赛赛道
+
+- **第十七届蓝桥杯全国大学生软件和信息技术大赛** · Python 程序设计大学 B 组全国总决赛 **一等奖**（2026.06）
+- **第 22 届百度之星程序设计大赛** · 决赛人才专项赛道 **金奖**（2026.08）
+- **2026 年第八届码蹄杯程序设计大赛** · 本科院校赛道国赛 **金奖**（2026.08）
+
+### ICPC / CCPC 团队赛与省级赛事
+
+- **2026—2027 ICPC 国际大学生程序设计竞赛贵州省赛** · **银奖**（总榜第 10 名，2026.09）
+- **2026 年重庆市第十四届大学生程序设计大赛（ICPC 重庆省赛）** · **银奖**（2026.06）
+- **2026 年 ICPC 全国邀请赛（沈阳）** · **铜奖**（2026.07）
+- **2026 年 CCPC 全国邀请赛（秦皇岛）** · **铜奖**（2026.05）
+- **2026 中国—东盟国际大学生程序设计大赛（桂林）** · **铜奖**（2026.05）
+- **省赛双组与专项金奖**：蓝桥杯四川赛区 Python 大学 B 组 **一等奖**、C/C++ 大学 B 组 **一等奖**（2026.05）；百度之星省赛人才专项赛道 **金奖**（2026.06）；码蹄杯四川省赛 **金奖**（2026.06）。
+
+## 个人赛与五小时团队赛的不同体会
+
+个人赛考验的是**读题转化速度与基础题零失误率**——尤其在 Python 组别里，熟悉标准库数据结构、常数边界与复杂度上界能省下大量调试时间；而五小时的 ICPC / CCPC 线下赛更像一场心理与协作战：一台机子三个人轮换，谁跟榜、谁推中档题数学性质、谁上机静态查错，每一次卡题后的冷静重构都比单纯会背板子更关键。
+
+除了自己打比赛，这一年里我也尝试整理算法入门讲义、和同学们在空机房里一起刷题讨论。把一道题讲给别人听懂的过程，往往也是自己真正吃透它的时刻。
+17:Tbec,<h2 id="起点军训操场草地上的那本-c-语言书">起点：军训操场草地上的那本 C 语言书</h2><p>翻看相册里留着的第一张学习照片，还是 2025 年 9 月刚入学军训休息时，放在操场草地上的 C 语言教材和手写笔记。那时候还没有系统的竞赛模板库，只是单纯觉得把一道题的边界情况推清楚、看到评测通过的瞬间很有成就感。</p>
+<h2 id="20252026-赛场足迹整理">2025—2026 赛场足迹整理</h2><p>大一这一年里，我同时用 <strong>Python</strong> 和 <strong>C/C++</strong> 参加了个人赛与三人团队赛，按个人档案已核验的证书记录整理如下：</p>
+<h3 id="全国总决赛与国赛赛道">全国总决赛与国赛赛道</h3><ul>
+<li><strong>第十七届蓝桥杯全国大学生软件和信息技术大赛</strong> · Python 程序设计大学 B 组全国总决赛 <strong>一等奖</strong>（2026.06）</li>
+<li><strong>第 22 届百度之星程序设计大赛</strong> · 决赛人才专项赛道 <strong>金奖</strong>（2026.08）</li>
+<li><strong>2026 年第八届码蹄杯程序设计大赛</strong> · 本科院校赛道国赛 <strong>金奖</strong>（2026.08）</li>
+</ul>
+<h3 id="icpc-ccpc-团队赛与省级赛事">ICPC / CCPC 团队赛与省级赛事</h3><ul>
+<li><strong>2026—2027 ICPC 国际大学生程序设计竞赛贵州省赛</strong> · <strong>银奖</strong>（总榜第 10 名，2026.09）</li>
+<li><strong>2026 年重庆市第十四届大学生程序设计大赛（ICPC 重庆省赛）</strong> · <strong>银奖</strong>（2026.06）</li>
+<li><strong>2026 年 ICPC 全国邀请赛（沈阳）</strong> · <strong>铜奖</strong>（2026.07）</li>
+<li><strong>2026 年 CCPC 全国邀请赛（秦皇岛）</strong> · <strong>铜奖</strong>（2026.05）</li>
+<li><strong>2026 中国—东盟国际大学生程序设计大赛（桂林）</strong> · <strong>铜奖</strong>（2026.05）</li>
+<li><strong>省赛双组与专项金奖</strong>：蓝桥杯四川赛区 Python 大学 B 组 <strong>一等奖</strong>、C/C++ 大学 B 组 <strong>一等奖</strong>（2026.05）；百度之星省赛人才专项赛道 <strong>金奖</strong>（2026.06）；码蹄杯四川省赛 <strong>金奖</strong>（2026.06）。</li>
+</ul>
+<h2 id="个人赛与五小时团队赛的不同体会">个人赛与五小时团队赛的不同体会</h2><p>个人赛考验的是<strong>读题转化速度与基础题零失误率</strong>——尤其在 Python 组别里，熟悉标准库数据结构、常数边界与复杂度上界能省下大量调试时间；而五小时的 ICPC / CCPC 线下赛更像一场心理与协作战：一台机子三个人轮换，谁跟榜、谁推中档题数学性质、谁上机静态查错，每一次卡题后的冷静重构都比单纯会背板子更关键。</p>
+<p>除了自己打比赛，这一年里我也尝试整理算法入门讲义、和同学们在空机房里一起刷题讨论。把一道题讲给别人听懂的过程，往往也是自己真正吃透它的时刻。</p>
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$L15",null,{"slug":"freshman-algorithm-contest-review","initialBlog":{"config":{"title":"大一算法竞赛年度复盘：从军训操场的 C 语言书到蓝桥杯、百度之星与 ICPC 赛场","tags":["算法竞赛","蓝桥杯","百度之星","码蹄杯","ICPC","C++","Python"],"date":"2026-10-28T16:00:00.000Z","createdAt":"2026-10-28T16:00:00.000Z","updatedAt":"2026-10-28T16:00:00.000Z","contentUpdatedAt":"2026-10-28T16:00:00.000Z","firstPublishedAt":"2026-10-28T16:00:00.000Z","publishedAt":"2026-10-28T16:00:00.000Z","summary":"回顾 2025—2026 大一学年的程序设计竞赛历程：从入学军训操场草地上的 C 语言笔记出发，走过省赛、国赛与多站 ICPC / CCPC 线下赛场。","category":"算法与竞赛"},"markdown":"$16","rendered":{"html":"$17","toc":[{"id":"起点军训操场草地上的那本-c-语言书","text":"起点：军训操场草地上的那本 C 语言书","level":2},{"id":"20252026-赛场足迹整理","text":"2025—2026 赛场足迹整理","level":2},{"id":"全国总决赛与国赛赛道","text":"全国总决赛与国赛赛道","level":3},{"id":"icpc-ccpc-团队赛与省级赛事","text":"ICPC / CCPC 团队赛与省级赛事","level":3},{"id":"个人赛与五小时团队赛的不同体会","text":"个人赛与五小时团队赛的不同体会","level":2}]}}}],["$L18","$L19","$L1a","$L1b"],"$L1c"]}],"p":"$@1d","v":null,"s":"$c"}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"freshman-algorithm-contest-review","s":["components","services"]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$b","s":"$c"},"c":"$Qf"}]]
+1:[["children",{"s":"blog","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@a","v":"$b","s":"$c"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0e1116"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$22",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"大一算法竞赛年度复盘：从军训操场的 C 语言书到蓝桥杯、百度之星与 ICPC 赛场 · 张程晰"}],["$","meta","1",{"name":"description","content":"回顾 2025—2026 大一学年的程序设计竞赛历程：从入学军训操场草地上的 C 语言笔记出发，走过省赛、国赛与多站 ICPC / CCPC 线下赛场。"}],["$","meta","2",{"name":"author","content":"张程晰"}],["$","meta","3",{"name":"creator","content":"张程晰"}],["$","meta","4",{"property":"og:title","content":"张程晰 · Personal OS"}],["$","meta","5",{"property":"og:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"张程晰 · Personal OS"}],["$","meta","8",{"name":"twitter:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$c"}},"a":"$@24","u":"$@25","b":"WGG8EJ-WExkgp_0Uu0r9Z"}
+26:I[75921,["$3","$4","$5","$6","$7"],"OutletBoundary"]
+18:["$","script","script-0",{"src":"/_next/static/chunks/0l4uz2mvbpers.js","async":true}]
+19:["$","script","script-1",{"src":"/_next/static/chunks/30_-icm61t6vs.js","async":true}]
+1a:["$","script","script-2",{"src":"/_next/static/chunks/30kyhtre3rm0p.js","async":true}]
+1b:["$","script","script-3",{"src":"/_next/static/chunks/39p44tmv06ylt.js","async":true}]
+1c:["$","$L26",null,{"children":["$","$22",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+25:true
+c:300
+27:null
+c:C
+24:0
+e:"$undefined"
+a:"$undefined"
+23:"$undefined"
+1d:"$undefined"

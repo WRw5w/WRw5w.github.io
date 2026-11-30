@@ -1,0 +1,95 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/147ocdo19bmgp.js"
+4:"/_next/static/chunks/0x2duq2tt0742.js"
+5:"/_next/static/chunks/0hmjkfdyljffh.js"
+6:"/_next/static/chunks/3obq19721kozc.js"
+7:"/_next/static/chunks/3tqizzaxnnuyk.js"
+8:I[11684,["$3","$4","$5","$6","$7"],"default"]
+9:I[78919,["$3","$4","$5","$6","$7"],"default"]
+10:"/_next/static/chunks/0l4uz2mvbpers.js"
+11:"/_next/static/chunks/30_-icm61t6vs.js"
+12:"/_next/static/chunks/30kyhtre3rm0p.js"
+13:"/_next/static/chunks/39p44tmv06ylt.js"
+14:"BlogArticleClient"
+15:I[63352,["$3","$4","$5","$6","$7","$10","$11","$12","$13"],"$14"]
+1e:"ViewportBoundary"
+1f:I[75921,["$3","$4","$5","$6","$7"],"$1e"]
+20:"MetadataBoundary"
+21:I[75921,["$3","$4","$5","$6","$7"],"$20"]
+22:"$Sreact.suspense"
+b:X
+b:C
+c:X
+16:T9bc,## 问题背景：长耗时任务为什么容易卡住智能体主循环
+
+在日常使用本地智能体跑编译构建、数据处理或者观察长时间脚本时，最常见的痛点有两个：
+
+1. **同步阻塞**：主会话一直挂在一条耗时几分钟甚至更久的命令上，期间无法并行整理文档或检查其他模块。
+2. **盲目轮询**：如果把任务丢进后台，Agent 往往只能每隔十几秒发一次 `sleep` + 状态查询，既浪费上下文窗口，又容易漏掉退出瞬间的关键报错。
+
+在 **TaskWatcher** 的架构探索中，我尝试把「任务执行」和「完成通知」拆开，按操作系统的事件思路来重新组织。
+
+## 事件监听 + Heartbeat 巡检的双通道思路
+
+如果只依赖进程退出回调，一旦监听器自身重启或通知管道短暂断连，任务就会变成无人认领的悬空状态；如果只依赖定时扫描，短任务又会有明显的响应延迟。因此设计中把两条路径结合起来：
+
+```text
+[后台任务启动] ──► 写入持久化状态表 (task_id, pid, log_path, started_at)
+       │
+       ├──► 通道 A：Windows 常驻 PID 监听器 ──► 捕获进程终态与 exit_code ──┐
+       │                                                                    ▼
+       └──► 通道 B：Heartbeat 周期巡检器 ─────► 核对存活状态与日志更新时间 ─┴─► 生成结构化 Receipt ──► 触发下一轮 Agent 处理
+```
+
+### 结构化回执（Receipt）里应该留什么
+
+相比把几千行原始终端输出一股脑塞回模型上下文，回执层只保留对后续决策最核心的字段：
+
+- 任务标识、启动命令与所属工作目录；
+- 退出码（`exit_code`）、终态类型（正常结束 / 非零报错 / 超时或中断）；
+- 标准输出与错误日志的尾部关键摘要，以及完整日志文件的本地路径（需要深挖时再按需读取）。
+
+## 当前边界与后续计划
+
+需要坦诚说明的是，目前 TaskWatcher 主要完成了汇报仓库中的工作流拆解、状态机与架构图设计（见 [web-presentation](https://github.com/WRw5w/web-presentation)），属于**设计与架构探索阶段**，尚未宣称在复杂生产环境中完整验证了调度可靠性。下一步计划先把最小可用的本地守护脚本与 MCP / Skill 接口打通，在自己的日常构建与训练任务里做真实闭环测试。
+17:Te93,<h2 id="问题背景长耗时任务为什么容易卡住智能体主循环">问题背景：长耗时任务为什么容易卡住智能体主循环</h2><p>在日常使用本地智能体跑编译构建、数据处理或者观察长时间脚本时，最常见的痛点有两个：</p>
+<ol>
+<li><strong>同步阻塞</strong>：主会话一直挂在一条耗时几分钟甚至更久的命令上，期间无法并行整理文档或检查其他模块。</li>
+<li><strong>盲目轮询</strong>：如果把任务丢进后台，Agent 往往只能每隔十几秒发一次 <code>sleep</code> + 状态查询，既浪费上下文窗口，又容易漏掉退出瞬间的关键报错。</li>
+</ol>
+<p>在 <strong>TaskWatcher</strong> 的架构探索中，我尝试把「任务执行」和「完成通知」拆开，按操作系统的事件思路来重新组织。</p>
+<h2 id="事件监听-heartbeat-巡检的双通道思路">事件监听 + Heartbeat 巡检的双通道思路</h2><p>如果只依赖进程退出回调，一旦监听器自身重启或通知管道短暂断连，任务就会变成无人认领的悬空状态；如果只依赖定时扫描，短任务又会有明显的响应延迟。因此设计中把两条路径结合起来：</p>
+<pre data-code="[后台任务启动] ──► 写入持久化状态表 (task_id, pid, log_path, started_at)
+       │
+       ├──► 通道 A：Windows 常驻 PID 监听器 ──► 捕获进程终态与 exit_code ──┐
+       │                                                                    ▼
+       └──► 通道 B：Heartbeat 周期巡检器 ─────► 核对存活状态与日志更新时间 ─┴─► 生成结构化 Receipt ──► 触发下一轮 Agent 处理" data-language="text" class="shiki shiki-themes one-light one-dark-pro" style="background-color:#FAFAFA;--shiki-dark-bg:#282c34;color:#383A42;--shiki-dark:#abb2bf" tabindex="0"><code><span class="line"><span>[后台任务启动] ──► 写入持久化状态表 (task_id, pid, log_path, started_at)</span></span>
+<span class="line"><span>       │</span></span>
+<span class="line"><span>       ├──► 通道 A：Windows 常驻 PID 监听器 ──► 捕获进程终态与 exit_code ──┐</span></span>
+<span class="line"><span>       │                                                                    ▼</span></span>
+<span class="line"><span>       └──► 通道 B：Heartbeat 周期巡检器 ─────► 核对存活状态与日志更新时间 ─┴─► 生成结构化 Receipt ──► 触发下一轮 Agent 处理</span></span></code></pre><h3 id="结构化回执receipt里应该留什么">结构化回执（Receipt）里应该留什么</h3><p>相比把几千行原始终端输出一股脑塞回模型上下文，回执层只保留对后续决策最核心的字段：</p>
+<ul>
+<li>任务标识、启动命令与所属工作目录；</li>
+<li>退出码（<code>exit_code</code>）、终态类型（正常结束 / 非零报错 / 超时或中断）；</li>
+<li>标准输出与错误日志的尾部关键摘要，以及完整日志文件的本地路径（需要深挖时再按需读取）。</li>
+</ul>
+<h2 id="当前边界与后续计划">当前边界与后续计划</h2><p>需要坦诚说明的是，目前 TaskWatcher 主要完成了汇报仓库中的工作流拆解、状态机与架构图设计（见 <a href="https://github.com/WRw5w/web-presentation">web-presentation</a>），属于<strong>设计与架构探索阶段</strong>，尚未宣称在复杂生产环境中完整验证了调度可靠性。下一步计划先把最小可用的本地守护脚本与 MCP / Skill 接口打通，在自己的日常构建与训练任务里做真实闭环测试。</p>
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$L15",null,{"slug":"taskwatcher-process-heartbeat","initialBlog":{"config":{"title":"TaskWatcher 探索（一）：Windows 常驻进程监听与 Heartbeat 双通道回执设计","tags":["Agent","TaskWatcher","架构设计","MCP","Windows"],"date":"2026-11-24T12:30:00.000Z","createdAt":"2026-11-24T12:30:00.000Z","updatedAt":"2026-11-24T12:30:00.000Z","contentUpdatedAt":"2026-11-24T12:30:00.000Z","firstPublishedAt":"2026-11-24T12:30:00.000Z","publishedAt":"2026-11-24T12:30:00.000Z","summary":"围绕长耗时本地任务与远程训练脚本，探索如何用外部 PID 常驻监听结合周期性 Heartbeat 巡检，把终端等待转化为结构化完成回执。","category":"智能体与工程"},"markdown":"$16","rendered":{"html":"$17","toc":[{"id":"问题背景长耗时任务为什么容易卡住智能体主循环","text":"问题背景：长耗时任务为什么容易卡住智能体主循环","level":2},{"id":"事件监听-heartbeat-巡检的双通道思路","text":"事件监听 + Heartbeat 巡检的双通道思路","level":2},{"id":"结构化回执receipt里应该留什么","text":"结构化回执（Receipt）里应该留什么","level":3},{"id":"当前边界与后续计划","text":"当前边界与后续计划","level":2}]}}}],["$L18","$L19","$L1a","$L1b"],"$L1c"]}],"p":"$@1d","v":null,"s":"$c"}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"taskwatcher-process-heartbeat","s":["components","services"]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$b","s":"$c"},"c":"$Qf"}]]
+1:[["children",{"s":"blog","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@a","v":"$b","s":"$c"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0e1116"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$22",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"TaskWatcher 探索（一）：Windows 常驻进程监听与 Heartbeat 双通道回执设计 · 张程晰"}],["$","meta","1",{"name":"description","content":"围绕长耗时本地任务与远程训练脚本，探索如何用外部 PID 常驻监听结合周期性 Heartbeat 巡检，把终端等待转化为结构化完成回执。"}],["$","meta","2",{"name":"author","content":"张程晰"}],["$","meta","3",{"name":"creator","content":"张程晰"}],["$","meta","4",{"property":"og:title","content":"张程晰 · Personal OS"}],["$","meta","5",{"property":"og:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"张程晰 · Personal OS"}],["$","meta","8",{"name":"twitter:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$c"}},"a":"$@24","u":"$@25","b":"WGG8EJ-WExkgp_0Uu0r9Z"}
+26:I[75921,["$3","$4","$5","$6","$7"],"OutletBoundary"]
+18:["$","script","script-0",{"src":"/_next/static/chunks/0l4uz2mvbpers.js","async":true}]
+19:["$","script","script-1",{"src":"/_next/static/chunks/30_-icm61t6vs.js","async":true}]
+1a:["$","script","script-2",{"src":"/_next/static/chunks/30kyhtre3rm0p.js","async":true}]
+1b:["$","script","script-3",{"src":"/_next/static/chunks/39p44tmv06ylt.js","async":true}]
+1c:["$","$L26",null,{"children":["$","$22",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+25:true
+c:300
+27:null
+c:C
+24:0
+e:"$undefined"
+a:"$undefined"
+23:"$undefined"
+1d:"$undefined"

@@ -1,0 +1,9 @@
+:HL["/_next/static/chunks/2kdkt3ttbpdmc.css","style"]
+:HL["/_next/static/chunks/2e4lxq9wjah5k.css","style"]
+:HL["/_next/static/chunks/0okwv3o_vqlx9.css","style"]
+:HC["/",""]
+:HL["/images/projects/taskwatcher.svg","image"]
+3:[["children",{"s":"__PAGE__","h":160}]]
+2:[["children",{"s":{"n":"slug","t":"d","k":"taskwatcher","s":["components","services"]},"h":96,"c":"$Q3"}]]
+1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
+0:{"b":"WGG8EJ-WExkgp_0Uu0r9Z","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

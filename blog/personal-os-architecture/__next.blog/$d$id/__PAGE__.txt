@@ -1,0 +1,129 @@
+2:"$Sreact.fragment"
+3:"/_next/static/chunks/147ocdo19bmgp.js"
+4:"/_next/static/chunks/0x2duq2tt0742.js"
+5:"/_next/static/chunks/0hmjkfdyljffh.js"
+6:"/_next/static/chunks/3obq19721kozc.js"
+7:"/_next/static/chunks/3tqizzaxnnuyk.js"
+8:I[11684,["$3","$4","$5","$6","$7"],"default"]
+9:I[78919,["$3","$4","$5","$6","$7"],"default"]
+10:"/_next/static/chunks/0l4uz2mvbpers.js"
+11:"/_next/static/chunks/30_-icm61t6vs.js"
+12:"/_next/static/chunks/30kyhtre3rm0p.js"
+13:"/_next/static/chunks/39p44tmv06ylt.js"
+14:"BlogArticleClient"
+15:I[63352,["$3","$4","$5","$6","$7","$10","$11","$12","$13"],"$14"]
+1e:"ViewportBoundary"
+1f:I[75921,["$3","$4","$5","$6","$7"],"$1e"]
+20:"MetadataBoundary"
+21:I[75921,["$3","$4","$5","$6","$7"],"$20"]
+22:"$Sreact.suspense"
+b:X
+b:C
+c:X
+16:Tb29,## 为什么要把个人材料做成一套「Personal OS」
+
+大一一年攒下成绩证明、竞赛证书、比赛现场照片和答辩 PPT 之后，最容易遇到两个问题：
+
+1. **同一事实在不同文稿里反复手抄，口径容易漂移**：例如教务系统截图、学年均分表、正式排名证明各自有不同的统计时间与分母；初赛榜单截图与正式获奖证书也不能混为一谈。
+2. **展示层与原始证据耦合死**：以前做 PPT 直接把证书裁死在背景图里，一旦补齐了更高清的原件或更新了某项记录，所有页面都要重排。
+
+因此我把目录拆成了同级的两层：`resume` 只负责维护**真实事实、口径规则与原始附件**；`personal-os` 只做**读取与多视图呈现**。
+
+## 单一事实源与边界约束
+
+在 `resume/个人档案.yaml` 与 `填报规则.md` 中，每条记录都显式保留了：
+
+- **统计口径与来源路径**：例如教务处出具的 2025 级物联网工程专业 GPA 排名证明（`1/58`）与参评学年综测排名分开记录，不自行拼凑未知分母。
+- **事实与展示边界分离**：像 AIC 算法竞赛的两项榜单截图明确标注为「初赛榜单名次」，不升级写成决赛奖项；TaskWatcher 明确标注为「架构设计与机制探索」，不把汇报图包装成完整生产性能指标。
+- **私密材料物理隔离**：身份证、学生证、带证件号的PDF仅留在本地忽略目录，同步脚本只提取公开展示字段与非私密活动/赛场照片。
+
+```yaml
+# 结构示意：事实、口径与证明文件分开登记
+竞赛奖项:
+  - 编号: lanqiao-python-national-2026
+    名称: 第十七届蓝桥杯全国大学生软件和信息技术大赛
+    阶段或赛道: 软件赛Python程序设计大学B组全国总决赛
+    奖项: 一等奖
+    时间: 2026-06
+```
+
+## 一份档案驱动三种前端视图
+
+围绕同一份档案快照，前端按场景拆出了三个独立应用：
+
+| 应用视图 | 技术栈 | 适用场景 |
+| --- | --- | --- |
+| `apps/slides` | Slidev + Vue 图层 | 17 页《优秀学生标兵答辩》，底层保留原稿构图，上层用可编辑文字/表格与独立证书图层渲染，支持导出 PDF / PPTX |
+| `apps/website` | Astro (`/` 与 `/minimal/`) | 0 KB CSS 的经典原生 HTML 版与窄列 Minimal 版个人主页，启动前自动同步照片 |
+| `apps/blog` | Next.js 16 + Bento UI | 当前所在的个人博客与数字花园，支持 5 种 UI 材质、Zenbot 3D 摆件、散落相册与全文检索 |
+
+每次档案里的照片或奖项更新后，运行各自的同步脚本（如 `pnpm run sync:resume` 与 `npm run sync:evidence`），即可把原件预览重新生成到前端静态目录，既保留了静态站点的加载速度，也让每一张图都有迹可循。
+17:T1472,<h2 id="为什么要把个人材料做成一套personal-os">为什么要把个人材料做成一套「Personal OS」</h2><p>大一一年攒下成绩证明、竞赛证书、比赛现场照片和答辩 PPT 之后，最容易遇到两个问题：</p>
+<ol>
+<li><strong>同一事实在不同文稿里反复手抄，口径容易漂移</strong>：例如教务系统截图、学年均分表、正式排名证明各自有不同的统计时间与分母；初赛榜单截图与正式获奖证书也不能混为一谈。</li>
+<li><strong>展示层与原始证据耦合死</strong>：以前做 PPT 直接把证书裁死在背景图里，一旦补齐了更高清的原件或更新了某项记录，所有页面都要重排。</li>
+</ol>
+<p>因此我把目录拆成了同级的两层：<code>resume</code> 只负责维护<strong>真实事实、口径规则与原始附件</strong>；<code>personal-os</code> 只做<strong>读取与多视图呈现</strong>。</p>
+<h2 id="单一事实源与边界约束">单一事实源与边界约束</h2><p>在 <code>resume/个人档案.yaml</code> 与 <code>填报规则.md</code> 中，每条记录都显式保留了：</p>
+<ul>
+<li><strong>统计口径与来源路径</strong>：例如教务处出具的 2025 级物联网工程专业 GPA 排名证明（<code>1/58</code>）与参评学年综测排名分开记录，不自行拼凑未知分母。</li>
+<li><strong>事实与展示边界分离</strong>：像 AIC 算法竞赛的两项榜单截图明确标注为「初赛榜单名次」，不升级写成决赛奖项；TaskWatcher 明确标注为「架构设计与机制探索」，不把汇报图包装成完整生产性能指标。</li>
+<li><strong>私密材料物理隔离</strong>：身份证、学生证、带证件号的PDF仅留在本地忽略目录，同步脚本只提取公开展示字段与非私密活动/赛场照片。</li>
+</ul>
+<pre data-code="# 结构示意：事实、口径与证明文件分开登记
+竞赛奖项:
+  - 编号: lanqiao-python-national-2026
+    名称: 第十七届蓝桥杯全国大学生软件和信息技术大赛
+    阶段或赛道: 软件赛Python程序设计大学B组全国总决赛
+    奖项: 一等奖
+    时间: 2026-06" data-language="yaml" class="shiki shiki-themes one-light one-dark-pro" style="background-color:#FAFAFA;--shiki-dark-bg:#282c34;color:#383A42;--shiki-dark:#abb2bf" tabindex="0"><code><span class="line"><span style="color:#A0A1A7;--shiki-light-font-style:italic;--shiki-dark:#7F848E;--shiki-dark-font-style:italic"># 结构示意：事实、口径与证明文件分开登记</span></span>
+<span class="line"><span style="color:#E45649;--shiki-dark:#E06C75">竞赛奖项</span><span style="color:#383A42;--shiki-dark:#ABB2BF">:</span></span>
+<span class="line"><span style="color:#383A42;--shiki-dark:#ABB2BF">  - </span><span style="color:#E45649;--shiki-dark:#E06C75">编号</span><span style="color:#383A42;--shiki-dark:#ABB2BF">: </span><span style="color:#50A14F;--shiki-dark:#98C379">lanqiao-python-national-2026</span></span>
+<span class="line"><span style="color:#E45649;--shiki-dark:#E06C75">    名称</span><span style="color:#383A42;--shiki-dark:#ABB2BF">: </span><span style="color:#50A14F;--shiki-dark:#98C379">第十七届蓝桥杯全国大学生软件和信息技术大赛</span></span>
+<span class="line"><span style="color:#E45649;--shiki-dark:#E06C75">    阶段或赛道</span><span style="color:#383A42;--shiki-dark:#ABB2BF">: </span><span style="color:#50A14F;--shiki-dark:#98C379">软件赛Python程序设计大学B组全国总决赛</span></span>
+<span class="line"><span style="color:#E45649;--shiki-dark:#E06C75">    奖项</span><span style="color:#383A42;--shiki-dark:#ABB2BF">: </span><span style="color:#50A14F;--shiki-dark:#98C379">一等奖</span></span>
+<span class="line"><span style="color:#E45649;--shiki-dark:#E06C75">    时间</span><span style="color:#383A42;--shiki-dark:#ABB2BF">: </span><span style="color:#50A14F;--shiki-dark:#98C379">2026-06</span></span></code></pre><h2 id="一份档案驱动三种前端视图">一份档案驱动三种前端视图</h2><p>围绕同一份档案快照，前端按场景拆出了三个独立应用：</p>
+<table>
+<thead>
+<tr>
+<th>应用视图</th>
+<th>技术栈</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>apps/slides</code></td>
+<td>Slidev + Vue 图层</td>
+<td>17 页《优秀学生标兵答辩》，底层保留原稿构图，上层用可编辑文字/表格与独立证书图层渲染，支持导出 PDF / PPTX</td>
+</tr>
+<tr>
+<td><code>apps/website</code></td>
+<td>Astro (<code>/</code> 与 <code>/minimal/</code>)</td>
+<td>0 KB CSS 的经典原生 HTML 版与窄列 Minimal 版个人主页，启动前自动同步照片</td>
+</tr>
+<tr>
+<td><code>apps/blog</code></td>
+<td>Next.js 16 + Bento UI</td>
+<td>当前所在的个人博客与数字花园，支持 5 种 UI 材质、Zenbot 3D 摆件、散落相册与全文检索</td>
+</tr>
+</tbody></table>
+<p>每次档案里的照片或奖项更新后，运行各自的同步脚本（如 <code>pnpm run sync:resume</code> 与 <code>npm run sync:evidence</code>），即可把原件预览重新生成到前端静态目录，既保留了静态站点的加载速度，也让每一张图都有迹可循。</p>
+f:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$L15",null,{"slug":"personal-os-architecture","initialBlog":{"config":{"title":"Personal OS：用一份本地 YAML 事实档案驱动主页、博客与 17 页 Slidev 答辩","tags":["Personal OS","Slidev","Astro","Next.js","档案管理"],"date":"2026-11-27T14:00:00.000Z","createdAt":"2026-11-27T14:00:00.000Z","updatedAt":"2026-11-27T14:00:00.000Z","contentUpdatedAt":"2026-11-27T14:00:00.000Z","firstPublishedAt":"2026-11-27T14:00:00.000Z","publishedAt":"2026-11-27T14:00:00.000Z","summary":"记录如何把分散的证书、成绩单、答辩 PPT 与竞赛截图收敛为单一可核验的本地 YAML 档案库，并同时供给 Slidev 答辩、Astro 极简页与 Bento 博客。","category":"智能体与工程"},"markdown":"$16","rendered":{"html":"$17","toc":[{"id":"为什么要把个人材料做成一套personal-os","text":"为什么要把个人材料做成一套「Personal OS」","level":2},{"id":"单一事实源与边界约束","text":"单一事实源与边界约束","level":2},{"id":"一份档案驱动三种前端视图","text":"一份档案驱动三种前端视图","level":2}]}}}],["$L18","$L19","$L1a","$L1b"],"$L1c"]}],"p":"$@1d","v":null,"s":"$c"}}]]
+d:[["children",{"s":{"n":"id","t":"d","k":"personal-os-architecture","s":["components","services"]},"h":96,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@e","v":"$b","s":"$c"},"c":"$Qf"}]]
+1:[["children",{"s":"blog","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@a","v":"$b","s":"$c"},"c":"$Qd"}]]
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1f",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0e1116"}]]}],["$","$L21",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$22",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"Personal OS：用一份本地 YAML 事实档案驱动主页、博客与 17 页 Slidev 答辩 · 张程晰"}],["$","meta","1",{"name":"description","content":"记录如何把分散的证书、成绩单、答辩 PPT 与竞赛截图收敛为单一可核验的本地 YAML 档案库，并同时供给 Slidev 答辩、Astro 极简页与 Bento 博客。"}],["$","meta","2",{"name":"author","content":"张程晰"}],["$","meta","3",{"name":"creator","content":"张程晰"}],["$","meta","4",{"property":"og:title","content":"张程晰 · Personal OS"}],["$","meta","5",{"property":"og:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"张程晰 · Personal OS"}],["$","meta","8",{"name":"twitter:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}]]}]}],null]}],null]}],"p":"$@23","v":null,"s":"$c"}},"a":"$@24","u":"$@25","b":"WGG8EJ-WExkgp_0Uu0r9Z"}
+26:I[75921,["$3","$4","$5","$6","$7"],"OutletBoundary"]
+18:["$","script","script-0",{"src":"/_next/static/chunks/0l4uz2mvbpers.js","async":true}]
+19:["$","script","script-1",{"src":"/_next/static/chunks/30_-icm61t6vs.js","async":true}]
+1a:["$","script","script-2",{"src":"/_next/static/chunks/30kyhtre3rm0p.js","async":true}]
+1b:["$","script","script-3",{"src":"/_next/static/chunks/39p44tmv06ylt.js","async":true}]
+1c:["$","$L26",null,{"children":["$","$22",null,{"name":"Next.MetadataOutlet","children":"$@27"}]}]
+25:true
+c:300
+27:null
+c:C
+24:0
+e:"$undefined"
+a:"$undefined"
+23:"$undefined"
+1d:"$undefined"
