@@ -1,19 +1,19 @@
 2:"$Sreact.fragment"
-3:"/_next/static/chunks/0m7bny6e_x5c6.js"
-4:"/_next/static/chunks/0-n9wkbwrb73u.js"
-5:"/_next/static/chunks/3_vbqt0nu9rhl.js"
-6:"/_next/static/chunks/2ox26y6d0zlp6.js"
-7:"/_next/static/chunks/1zl23pjzesx8l.js"
+3:"/_next/static/chunks/3-bn0qiz4e4l7.js"
+4:"/_next/static/chunks/2wkpfe27yk8ld.js"
+5:"/_next/static/chunks/1eevps1m7viqt.js"
+6:"/_next/static/chunks/03k8y4qldjnge.js"
+7:"/_next/static/chunks/0ytvvwh8sx-d-.js"
 8:I[11684,["$3","$4","$5","$6","$7"],"default"]
 9:I[78919,["$3","$4","$5","$6","$7"],"default"]
 e:I[92564,["$3","$4","$5","$6","$7"],"ClientPageRoot"]
-f:"/_next/static/chunks/1nc3vnup76l5l.js"
-10:"/_next/static/chunks/0b-uhqu32dv5x.js"
-11:"/_next/static/chunks/3shy9-jyy3qd0.js"
+f:"/_next/static/chunks/3i64q6m68n7dq.js"
+10:"/_next/static/chunks/1ctpxdaf6np5x.js"
+11:"/_next/static/chunks/3sra959l1ch19.js"
 12:"/_next/static/chunks/39p44tmv06ylt.js"
-13:"/_next/static/chunks/09yspvmru34tw.js"
-14:"/_next/static/chunks/31e4j-0s49--k.js"
-15:I[61545,["$3","$4","$5","$6","$7","$f","$10","$11","$12","$13","$14"],"default"]
+13:"/_next/static/chunks/19lb8cg3cbk15.js"
+14:"/_next/static/chunks/16hl2r5e29n0z.js"
+15:I[97861,["$3","$4","$5","$6","$7","$f","$10","$11","$12","$13","$14"],"default"]
 18:I[75921,["$3","$4","$5","$6","$7"],"OutletBoundary"]
 19:"$Sreact.suspense"
 1c:"ViewportBoundary"
@@ -23,9 +23,9 @@ f:"/_next/static/chunks/1nc3vnup76l5l.js"
 b:X
 b:C
 c:X
-d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Le",null,{"Component":"$15","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@16","$@17"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/1nc3vnup76l5l.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/0b-uhqu32dv5x.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/3shy9-jyy3qd0.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/39p44tmv06ylt.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/09yspvmru34tw.js","async":true}],["$","script","script-5",{"src":"/_next/static/chunks/31e4j-0s49--k.js","async":true}]],["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":"$@1b","v":null,"s":"$c"}}]]
+d:[["children",{"s":"__PAGE__","h":160,"d":{"r":["$","$2","c",{"children":[["$","$Le",null,{"Component":"$15","serverProvidedParams":{"searchParams":{},"params":{},"promises":["$@16","$@17"]}}],[["$","script","script-0",{"src":"/_next/static/chunks/3i64q6m68n7dq.js","async":true}],["$","script","script-1",{"src":"/_next/static/chunks/1ctpxdaf6np5x.js","async":true}],["$","script","script-2",{"src":"/_next/static/chunks/3sra959l1ch19.js","async":true}],["$","script","script-3",{"src":"/_next/static/chunks/39p44tmv06ylt.js","async":true}],["$","script","script-4",{"src":"/_next/static/chunks/19lb8cg3cbk15.js","async":true}],["$","script","script-5",{"src":"/_next/static/chunks/16hl2r5e29n0z.js","async":true}]],["$","$L18",null,{"children":["$","$19",null,{"name":"Next.MetadataOutlet","children":"$@1a"}]}]]}],"p":"$@1b","v":null,"s":"$c"}}]]
 1:[["children",{"s":"write","h":64,"d":{"r":["$","$2","c",{"children":[null,["$","$L8",null,{"parallelRouterKey":"children","template":["$","$L9",null,{}]}]]}],"p":"$@a","v":"$b","s":"$c"},"c":"$Qd"}]]
-0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0e1116"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"张程晰 · Personal OS"}],["$","meta","1",{"name":"description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}],["$","meta","2",{"name":"author","content":"张程晰"}],["$","meta","3",{"name":"creator","content":"张程晰"}],["$","meta","4",{"property":"og:title","content":"张程晰 · Personal OS"}],["$","meta","5",{"property":"og:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"张程晰 · Personal OS"}],["$","meta","8",{"name":"twitter:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$c"}},"a":"$@21","u":"$@22","b":"TmuOLzLFdqjN-0zI9_1N7"}
+0:{"t":{"t":{"s":"","h":16,"c":"$Q1"},"h":{"r":["$","$2","h",{"children":[null,["$","$L1d",null,{"children":[["$","meta","0",{"charSet":"utf-8"}],["$","meta","1",{"name":"viewport","content":"width=device-width, initial-scale=1, viewport-fit=cover"}],["$","meta","2",{"name":"theme-color","content":"#0e1116"}]]}],["$","$L1f",null,{"children":[["$","div",null,{"hidden":true,"children":["$","$19",null,{"name":"Next.Metadata","children":[["$","title","0",{"children":"张程晰 · Personal OS"}],["$","meta","1",{"name":"description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}],["$","meta","2",{"name":"author","content":"张程晰"}],["$","meta","3",{"name":"creator","content":"张程晰"}],["$","meta","4",{"property":"og:title","content":"张程晰 · Personal OS"}],["$","meta","5",{"property":"og:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}],["$","meta","6",{"name":"twitter:card","content":"summary"}],["$","meta","7",{"name":"twitter:title","content":"张程晰 · Personal OS"}],["$","meta","8",{"name":"twitter:description","content":"西南石油大学物联网工程 2025 级本科生。探索智能体系统架构，也打算法竞赛。\n这里收纳我的项目探索、算法竞赛记录、日常相册与 Slidev 答辩档案。"}]]}]}],null]}],null]}],"p":"$@20","v":null,"s":"$c"}},"a":"$@21","u":"$@22","b":"WXhTHFk2DrD2XXbEaIL-3"}
 16:{}
 17:"$d:0:1:d:r:props:children:0:props:serverProvidedParams:params"
 1a:null
