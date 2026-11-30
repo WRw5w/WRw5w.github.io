@@ -23,7 +23,7 @@ import styles from './home.module.css'
 const STACK_GROUPS = [
 	{
 		group: '算法与程序设计 · ALGORITHM',
-		items: ['Python', 'C / C++', '数据结构与图论', '组合优化', '蓝桥杯国一', '百度之星金奖', '码蹄杯金奖']
+		items: ['Python', 'C / C++', '数据结构与图论', 'ICPC 铜牌', '蓝桥杯国一', '百度之星金奖', '码蹄杯金奖']
 	},
 	{
 		group: '智能体工程探索 · AGENT',
