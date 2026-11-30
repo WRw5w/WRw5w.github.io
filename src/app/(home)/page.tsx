@@ -106,7 +106,7 @@ export default function Home() {
 								<p className={styles.heroLead}>
 									{profile.school} · {profile.major} {profile.cohort}本科生（年级专业 GPA 排名{' '}
 									<strong>
-										{profile.gpaRank}/{profile.gpaCohortSize}
+										第 {profile.gpaRank} 名
 									</strong>
 									，综测专业第 {profile.comprehensiveRank} 名）。探索 <strong>智能体系统架构</strong>，也打 <strong>程序设计竞赛</strong>。
 								</p>

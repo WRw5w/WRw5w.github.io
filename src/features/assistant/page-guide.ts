@@ -40,7 +40,7 @@ const guides: Record<string, PageGuide> = {
 			{
 				id: 'owner',
 				label: '认识一下张程晰',
-				text: '张程晰是西南石油大学物联网工程 2025 级本科生（GPA 排名 1/58，综测专业第 1 名），平时主要探索智能体系统架构，也打 Python 与 C/C++ 算法竞赛。',
+				text: '张程晰是西南石油大学物联网工程 2025 级本科生（GPA 排名专业第 1 名，综测专业第 1 名），平时主要探索智能体系统架构，也打 Python 与 C/C++ 算法竞赛。',
 				links: [{ href: '/about', label: '查看完整介绍' }],
 				motion: 'wave'
 			},
@@ -183,7 +183,7 @@ const guides: Record<string, PageGuide> = {
 			{
 				id: 'skills',
 				label: '他的主要方向是什么？',
-				text: '课内就读物联网工程（GPA 1/58），课余一边用 Python / C++ 打算法竞赛，一边探索智能体监控架构与深度学习实践。'
+				text: '课内就读物联网工程（GPA 排名专业第 1 名），课余一边用 Python / C++ 打算法竞赛，一边探索智能体监控架构与深度学习实践。'
 			},
 			{
 				id: 'projects',
