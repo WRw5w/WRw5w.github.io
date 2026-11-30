@@ -6,7 +6,14 @@ import certificateGroups from '@/config/competition-certificates.json'
 import { DialogModal } from '@/components/dialog-modal'
 import styles from './competition-archive.module.css'
 
-type Certificate = (typeof certificateGroups)[number]['certificates'][number]
+type AwardImage = { image: string; width: number; height: number }
+type Certificate = AwardImage & {
+	id: string
+	name: string
+	award: string
+	photo?: boolean
+	awardPhoto?: AwardImage
+}
 type Preview = { certificate: Certificate; kind: 'photo' | 'certificate' }
 
 const privatePreview = process.env.NEXT_PUBLIC_PRIVATE_AWARDS_PREVIEW === '1' && process.env.NEXT_PUBLIC_PROFILE_PAGES !== '1'
@@ -42,7 +49,7 @@ export function CompetitionArchive({ title, logo }: { title: string; logo: strin
 							)}
 						</div>
 						<div className={styles.wall} data-featured={groupIndex === 0 || undefined} data-two-rows={certificates.length > 5 || undefined}>
-							{certificates.map(certificate => {
+							{certificates.map((certificate: Certificate) => {
 								const isPhoto = Boolean(certificate.photo || certificate.awardPhoto)
 								const kind = isPhoto ? 'photo' : 'certificate'
 								const thumbnail = media(certificate, kind)

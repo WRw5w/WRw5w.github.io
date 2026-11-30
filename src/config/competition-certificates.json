@@ -13,7 +13,7 @@
 		"title": "ICPC、CCPC 与邀请赛",
 		"certificates": [
 			{ "id": "guizhou-team-silver", "name": "ICPC 贵州省赛", "award": "银奖", "image": "/images/pictures/resume/contest-guizhou.jpg", "width": 834, "height": 453, "photo": true },
-			{ "id": "chongqing-icpc-silver", "name": "ICPC 重庆省赛", "award": "银奖", "image": "/images/competition-certificates/chongqing-icpc-silver.webp", "width": 1152, "height": 815 },
+			{ "id": "chongqing-icpc-silver", "name": "ICPC 重庆省赛", "award": "银奖", "image": "/images/competition-certificates/chongqing-icpc-silver.webp", "width": 1152, "height": 815, "awardPhoto": { "image": "/images/competition-photos/chongqing-award.webp", "width": 1280, "height": 960 } },
 			{ "id": "shenyang-icpc-bronze", "name": "ICPC 沈阳全国邀请赛", "award": "铜奖", "image": "/images/competition-photos/shenyang-award.webp", "width": 1280, "height": 960, "photo": true },
 			{ "id": "qinhuangdao-bronze", "name": "CCPC 秦皇岛全国邀请赛", "award": "铜奖", "image": "/images/competition-certificates/qinhuangdao-bronze.webp", "width": 1152, "height": 816, "awardPhoto": { "image": "/images/competition-photos/qinhuangdao-award.webp", "width": 1280, "height": 960 } },
 			{ "id": "china-asean-bronze", "name": "中国—东盟国际大学生程序设计大赛", "award": "铜奖", "image": "/images/competition-certificates/china-asean-bronze.webp", "width": 1080, "height": 766, "awardPhoto": { "image": "/images/competition-photos/china-asean-award.webp", "width": 1280, "height": 960 } }
