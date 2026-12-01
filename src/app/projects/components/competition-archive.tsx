@@ -1,7 +1,7 @@
 'use client'
 
 import { useState } from 'react'
-import { Maximize2, X } from 'lucide-react'
+import { ArrowUpRight, Maximize2, X } from 'lucide-react'
 import certificateGroups from '@/config/competition-certificates.json'
 import { DialogModal } from '@/components/dialog-modal'
 import styles from './competition-archive.module.css'
@@ -16,6 +16,7 @@ type Certificate = AwardImage & {
 type Preview = { certificate: Certificate; kind: 'photo' | 'certificate' }
 
 const [national, collegiate, regional, supplemental] = certificateGroups
+const xcpcRatingUrl = 'https://hei-maom.github.io/xcpcrating/#/player/%E5%BC%A0%E7%A8%8B%E6%99%B0%40%E8%A5%BF%E5%8D%97%E7%9F%B3%E6%B2%B9%E5%A4%A7%E5%AD%A6'
 const galleryRows: Certificate[][] = [
 	collegiate.certificates,
 	[...national.certificates, ...supplemental.certificates.slice(0, 2)],
@@ -74,6 +75,11 @@ export function CompetitionArchive({ title, logo }: { title: string; logo: strin
 								)
 							})}
 						</div>
+						{id === collegiate.id && (
+							<a href={xcpcRatingUrl} target='_blank' rel='noopener noreferrer' className={`text-link ${styles.ratingLink}`}>
+								在 XCPC Rating 查看详细战绩 <ArrowUpRight size={15} aria-hidden='true' />
+							</a>
+						)}
 					</section>
 				))}
 				<section aria-labelledby='certificate-gallery'>
