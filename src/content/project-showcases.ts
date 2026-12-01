@@ -4,6 +4,11 @@ import profileAssets from '../config/profile-public-assets.json'
 
 export const safetyReports = reportSamples
 
+export type ProjectDiagram = {
+	badge: string
+	columns: { heading: string; tag: string; bullets: string[] }[]
+}
+
 export type ProjectShot = {
 	id: string
 	src: string
@@ -12,6 +17,7 @@ export type ProjectShot = {
 	alt: string
 	provenance: string
 	source: string
+	diagram?: ProjectDiagram
 	capture: { action: string; result: string; boundary: string }
 }
 export type ProjectAdvantage = {

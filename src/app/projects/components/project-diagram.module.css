@@ -73,7 +73,7 @@
 	font-size: 13px;
 }
 
-.column code {
+.column li {
 	overflow-wrap: anywhere;
 }
 

@@ -61,6 +61,38 @@
             "action": "提取 agent_channel/PROTOCOL.md 的角色边界、通信规则与代际切换阈值绘制拓扑图。",
             "result": "清晰呈现 0 语料联络层、分波调度层与密封测试核查层之间的单向关卡。",
             "boundary": "图示聚焦多智能体软件工程协议与状态交接机制，不展示任何私人语料内容。"
+          },
+          "diagram": {
+            "badge": "DISTILL · 01",
+            "columns": [
+              {
+                "heading": "LIAISON · 需求与拍板",
+                "tag": "0 CORPUS TOKENS",
+                "bullets": [
+                  "唯一与用户对齐需求、验收标准与纠偏规则的顶层窗口",
+                  "严禁读取语料分片或直接派发底层盲读子任务",
+                  "依托 LIAISON_STATE.md 支持 /compact 后 31k Token 轻量恢复"
+                ]
+              },
+              {
+                "heading": "COORD · 分波纯调度",
+                "tag": "WAVE DISPATCHER",
+                "bullets": [
+                  "按波次并发调度 12 窗盲读代理并回收闲置句柄",
+                  "仅消费 Python 批处理脚本输出的通过率与字节统计 JSON",
+                  "触及高水位阈值时在 Gate 关卡无缝轮换全新 v3 会话"
+                ]
+              },
+              {
+                "heading": "VERIFY · 核查与留出集",
+                "tag": "SEALED HOLDOUT",
+                "bullets": [
+                  "独占保管留出测试集，对 COORD 与全部蒸馏代理物理不可见",
+                  "调用异构模型对产物做首波抽检与终审，仅输出 P0/P1/P2 清单",
+                  "禁止查看作者推理链 transcript，杜绝顺着作者思路放水"
+                ]
+              }
+            ]
           }
         },
         {
@@ -75,6 +107,38 @@
             "action": "归纳 S1 双线独立切窗规则与事后轨迹审查器的白名单/红线判定逻辑。",
             "result": "展示从分片生成到 transcript_full.jsonl 精确回读核验的闭环隔离链。",
             "boundary": "141 包数量来自实盘打包记录，样例标识均为合成格式。"
+          },
+          "diagram": {
+            "badge": "DISTILL · 02",
+            "columns": [
+              {
+                "heading": "A 线 · 72 个同源分片",
+                "tag": "LINE A · BY SOURCE",
+                "bullets": [
+                  "按独立来源生成自包含 pack.md，仅超 120k Token 时内部切分",
+                  "本人发言与私聊长短消息 100% 保留原文，零 80-200 字截断",
+                  "仅将连续 >=5 条纯表情或单字寒暄折叠为时间段摘要标记"
+                ]
+              },
+              {
+                "heading": "B 线 · 69 个沉默谷时间窗",
+                "tag": "LINE B · CROSS-CHANNEL",
+                "bullets": [
+                  "计算跨 9 声道 >3h 沉默谷切点并内联每日技术投入密度切片",
+                  "仅附带上一窗口尾部薄锚点，严禁前向窗口泄露或读取 A 线产物",
+                  "强制分层抽取关键日期包，消除早期年份长跨度记录盲区"
+                ]
+              },
+              {
+                "heading": "轨迹审查 · 一票否决",
+                "tag": "AUDIT_ISOLATION.PY",
+                "bullets": [
+                  "限制盲读代理至多 1 次授权 read_file 与 1 次授权 write_file",
+                  "遇到 truncated_fields 自动回读 transcript_full.jsonl 对应步",
+                  "任何 shell、grep、目录列举或跨分片读取立即触发红线拦截"
+                ]
+              }
+            ]
           }
         },
         {
@@ -89,6 +153,38 @@
             "action": "梳理 S0–S2 阶段间的数据契约、最长匹配脱敏与引文精确子串比对算法。",
             "result": "确保每处实质论断均附带可回查的〔ID〕且标准输出零原文泄露。",
             "boundary": "单元测试全部使用合成占位符验证，不依赖真实个人数据运行。"
+          },
+          "diagram": {
+            "badge": "DISTILL · 03",
+            "columns": [
+              {
+                "heading": "最长匹配假名保险箱",
+                "tag": "ALIAS SCRUBBER",
+                "bullets": [
+                  "自动映射 peer:M01..、girl:G01..、grp:QGRP01.. 等结构化代号",
+                  "采用 Longest-Match-First 与词边界保护避免短名误伤正常词汇",
+                  "仅允许离线生成 gitignore 拦截的 .local.md 供本机阅读还原"
+                ]
+              },
+              {
+                "heading": "确定性引文与说话人核验",
+                "tag": "VERIFY_QUOTES.PY",
+                "bullets": [
+                  "解析「原话」〔ID1, ID2〕并做 NFKC 与标点归一化子串匹配",
+                  "支持同说话人相邻气泡拼接核对，拦截断章取义的 <4 字碎句",
+                  "核查 speaker != self 引文是否具备明确外部对话上下文标记"
+                ]
+              },
+              {
+                "heading": "整波批处理门禁",
+                "tag": "BATCH_VERIFY_PHASE2.PY",
+                "bullets": [
+                  "单命令串联轨迹隔离、引文核验、<=2600 汉字预算与零 PII 扫描",
+                  "正则拦截贴标签式伪临床词汇与居高临下的说教套话",
+                  "终端仅打印紧凑通过率指标，严禁向 stdout 回显任何语料句子"
+                ]
+              }
+            ]
           }
         },
         {
@@ -103,6 +199,38 @@
             "action": "汇总异构模型审查分工与 7 大模块单元测试覆盖矩阵。",
             "result": "形成“代码管死格式与边界、异构模型专挑事实扭曲与细节磨平”的双重防线。",
             "boundary": "展示工程测试与审查机制，不涉及终稿具体私人结论。"
+          },
+          "diagram": {
+            "badge": "DISTILL · 04",
+            "columns": [
+              {
+                "heading": "异构交叉挑刺",
+                "tag": "CROSS-MODEL AUDIT",
+                "bullets": [
+                  "调度与初稿使用 Claude 系列，独立抽检引入 OpenAI GPT-6.2",
+                  "审查方只读授权输入包与产出稿，输出分级缺陷并限最多 2 轮往返",
+                  "首波抽检即捕获归因标签偏差与长周期反例遗漏并反哺全局规则"
+                ]
+              },
+              {
+                "heading": "整理角色防磨平约束",
+                "tag": "ANTI-SMOOTHING",
+                "bullets": [
+                  "整理阶段仅允许挑选、排序、删减，严禁改写原始语气与表达",
+                  "verify_quotes.py 支持 organizer 模式校验 B 线底稿不可篡改性",
+                  "每条归纳必须保留〔ID〕溯源锚点以便终审逆向抽查"
+                ]
+              },
+              {
+                "heading": "零隐私回归测试套件",
+                "tag": "14 / 14 TESTS · 1.40S",
+                "bullets": [
+                  "覆盖黑名单路径与 Windows Junction 重解析点穿透拦截",
+                  "覆盖 4 种留出集匹配模式、寒暄折叠与长信零截断边界",
+                  "覆盖跨会话读取、截断日志回读与伪造引文拦截全部正反用例"
+                ]
+              }
+            ]
           }
         }
       ],
@@ -187,6 +315,38 @@
             "action": "梳理 wechat_moect.py、services/qq_chat_archive 与 PySide6 悬浮窗之间的数据流与线程边界。",
             "result": "完整呈现本地双源读取、增量水位同步、隐私脱敏与人工确认填入四层结构。",
             "boundary": "本地数据库仅在本机进程内只读解析或瞬态隔离缓存，不上传原始库文件。"
+          },
+          "diagram": {
+            "badge": "AI-HELP-CHAT · 01",
+            "columns": [
+              {
+                "heading": "微信端 · Moect SQLCipher 4",
+                "tag": "WECHAT_MOECT.PY",
+                "bullets": [
+                  "逐页验证 SQLCipher 4 HMAC-SHA512 与 WAL blake2b 锚点",
+                  "zstd 压缩消息流式解压设 2 MiB 硬上限防内存放大攻击",
+                  "PID 隔离瞬态缓存目录，进程退出 close() 无条件擦除明文分片"
+                ]
+              },
+              {
+                "heading": "QQ 端 · 本地归档服务",
+                "tag": "QQ_CHAT_ARCHIVE (:6296/6297)",
+                "bullets": [
+                  "独立 aiohttp + SQLite 3.53 WAL 服务承接实时事件与漫游回填",
+                  "sync_token 精确感知消息撤回状态并保持快照合并幂等",
+                  "桌面端每 4.5s 对活跃会话发轻量 sync-peer 探针，空闲零重查"
+                ]
+              },
+              {
+                "heading": "桌面交互 · 检索与接管",
+                "tag": "OVERLAY.PY · PYSIDE6",
+                "bullets": [
+                  "支持缓存会话目录全文检索，无需强绑前台窗口焦点即可复盘",
+                  "自动融合多消息分片生成当前沟通对象的阶段关系概括",
+                  "始终保留人工审阅与手动发送最终控制权，杜绝后台自动代发"
+                ]
+              }
+            ]
           }
         },
         {
@@ -201,6 +361,38 @@
             "action": "对比修复前后微信 1.56 GB 库读取耗时、QQ 重连对账阻塞时长与轮询响应延迟。",
             "result": "量化展示 _ZERO_PAGE 尾部裁剪、memoryview 零拷贝与 150 行批事务提交的实测收益。",
             "boundary": "压测数据采自本机真实 1.56 GB 微信分片库与本地 SQLite 归档库，会话标识已全部匿名化。"
+          },
+          "diagram": {
+            "badge": "AI-HELP-CHAT · 02",
+            "columns": [
+              {
+                "heading": "卡点 1 · 1.56GB 尾部零页回滚",
+                "tag": "10,139.9 MS → 40.4 MS (251X)",
+                "bullets": [
+                  "根因：Windows 预分配文件末尾全零页导致整库 HMAC 校验失败回退重扫",
+                  "修复：仅剥离尾部连续 _ZERO_PAGE，真实密文页保持严格 HMAC-SHA512",
+                  "配合未变更历史分片零拷贝复用，微信热读取实现 251 倍提速"
+                ]
+              },
+              {
+                "heading": "卡点 2 · 千次同步 fsync 风暴",
+                "tag": "41~116S STALL → ~39 MS",
+                "bullets": [
+                  "根因：重连 backfill 逐条 db.commit() 触发上千次同步刷盘锁死事件循环",
+                  "修复：SAVEPOINT sp_raw_row 隔离坏行 + 每 150 条单次事务提交",
+                  "刷盘次数降低 100–150 倍，对齐页 page_added==0 时立即短路停翻"
+                ]
+              },
+              {
+                "heading": "卡点 3 · 同窗口漏推兜底",
+                "tag": "10~30S DELAY → 1.5~4.5S",
+                "bullets": [
+                  "根因：原逻辑仅在切换会话瞬间触发一次拉取，停留原窗偶发漏推滞后",
+                  "修复：持续跟踪 /health 连接态并按 4.5s 周期执行增量水位探针",
+                  "仅在 added > 0 时重拉消息列表，兼顾实时性与空载零额外开销"
+                ]
+              }
+            ]
           }
         },
         {
@@ -215,6 +407,38 @@
             "action": "拆解从本地数据库明文记录到出网 LLM 请求体之间的两遍脱敏与凭据校验步骤。",
             "result": "确保内嵌引用姓名、敏感号码与自定义 Base URL 切换场景均受确定性代码保护。",
             "boundary": "本地 OCR 模式下识别留在本机；发起云端模型分析时仅发送脱敏后的必要上下文窗口。"
+          },
+          "diagram": {
+            "badge": "AI-HELP-CHAT · 03",
+            "columns": [
+              {
+                "heading": "双遍已知姓名与正文擦除",
+                "tag": "REDACT_DOSSIER()",
+                "bullets": [
+                  "第一遍收集会话双方备注、昵称、群名片建立会话级稳定假名表",
+                  "第二遍深入消息正文替换 @真名、[回复 真名「...」] 等内嵌提及",
+                  "同步正则擦除手机号、身份证号、银行卡号、wxid_*、@chatroom 与 QQ 号"
+                ]
+              },
+              {
+                "heading": "默认开启关系摘要脱敏",
+                "tag": "DEFAULT REDACT=TRUE",
+                "bullets": [
+                  "关系自动概括、详情展开与口吻改写接口默认强制 redact_sensitive=True",
+                  "出网请求自动剥离原始 remark、nickname、群聊真实 title 字段",
+                  "回归单测覆盖跨账号串联与复杂嵌套引用脱敏边界"
+                ]
+              },
+              {
+                "heading": "密钥归属与端点指纹绑定",
+                "tag": "SHA-256 ENDPOINT BINDING",
+                "bullets": [
+                  "将 API Key 与所属 provider 及 Base URL 的 SHA-256 指纹持久化绑定",
+                  "用户切换服务商或修改第三方 Base URL 未重填密钥时拒绝携带旧密钥",
+                  "移除运行时外部动态 importlib 加载，加固本地服务鉴权边界"
+                ]
+              }
+            ]
           }
         },
         {
@@ -229,6 +453,38 @@
             "action": "展示从关系分类配置、历史互动自动概括到分阶段策略判断与候选生成的完整软件架构。",
             "result": "纠正“把所有联系人都套进单一情感模板”的耦合缺陷，按真实关系边界输出得体草稿。",
             "boundary": "模型判断把握度仅为策略估计，不代表客观关系评分，最终发送由用户自行核对决定。"
+          },
+          "diagram": {
+            "badge": "AI-HELP-CHAT · 04",
+            "columns": [
+              {
+                "heading": "按会话隔离人设存储",
+                "tag": "PER-CHAT PERSONA",
+                "bullets": [
+                  "以平台、账号与标准化 peer_id 复合键隔离配置，解决同名联系人串味",
+                  "内置朋友、同事/同学、家人、恋人及自定义关系目标与边界配置",
+                  "支持一键调取本地多消息分片生成双方过往沟通节奏与关系背景摘要"
+                ]
+              },
+              {
+                "heading": "事实—意图—代价三段推演",
+                "tag": "JUDGE → DRAFT ENGINE",
+                "bullets": [
+                  "先拆解当前对话的已知事实、潜在意图与未知信息及停止条件",
+                  "针对不同关系类别动态切换判断维度，不再对普通协作套用单一模板",
+                  "并行给出多条不同沟通姿态的回复草稿，附带各自理由与潜在代价"
+                ]
+              },
+              {
+                "heading": "180 + 21 全量自动化测试",
+                "tag": "VERIFIED TEST SUITE",
+                "bullets": [
+                  "客户端核心单测 180/180 通过，覆盖捕获、脱敏、策略路由与状态切换",
+                  "QQ 归档后端单测 21/21 通过，覆盖幂等合并、撤回同步与批处理事务",
+                  "配合 offscreen Qt 渲染自检脚本验证悬浮窗异步状态机无竞态崩溃"
+                ]
+              }
+            ]
           }
         }
       ],

@@ -1,8 +1,10 @@
-import type { ProjectShowcase, ProjectShot } from './project-showcases'
+import type { ProjectDiagram, ProjectShowcase, ProjectShot } from './project-showcases'
 import { projectJourneyAdditions } from './project-capture-journeys'
 import dossierGenerated from './dossier-showcases.generated.json'
+import resumeDiagramData from './resume-showcase-diagrams.json'
 
 const picture = (name: string) => `/images/projects/showcase/${name}.png`
+const resumeDiagrams: Partial<Record<string, ProjectDiagram>> = resumeDiagramData
 const twRepo = 'https://github.com/WRw5w/web-presentation'
 const githubProfile = 'https://github.com/WRw5w'
 
@@ -17,7 +19,7 @@ function shot(
 	result: string,
 	boundary: string
 ): ProjectShot {
-	return { id, src: picture(file), title, description, alt: `${title}：${description}`, source, provenance, capture: { action, result, boundary } }
+	return { id, src: picture(file), title, description, alt: `${title}：${description}`, source, provenance, capture: { action, result, boundary }, diagram: resumeDiagrams[file] }
 }
 
 const baseShowcases: Record<string, ProjectShowcase> = {
