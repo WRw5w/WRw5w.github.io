@@ -350,6 +350,21 @@ html[data-bento-style='sharp'][data-theme='light'] {
 	--bento-dock-bg: #ffffff;
 }
 
+html[data-theme='light'][data-theme-preference='eye-care'] {
+	--color-bg: #e6f2e7 !important;
+	--color-card: #f4faf4 !important;
+	--color-article: #f7fbf7 !important;
+	--surface: #f4faf4;
+	--surface-soft: #eaf4ea;
+	--surface-accent: color-mix(in srgb, var(--primary-500) 10%, #eaf4ea);
+	--bento-card-bg: #f4faf4;
+	--bento-dock-bg: rgba(244, 250, 244, 0.94);
+}
+
+html[data-theme='light'][data-theme-preference='eye-care'] body::before {
+	opacity: 0.35;
+}
+
 /* ---------- Shared Bento Card Chrome ---------- */
 .bento-card {
 	position: relative;

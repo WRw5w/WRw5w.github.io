@@ -3,9 +3,9 @@ export const bentoStyleKey = 'wrw5w:bento-style:v1'
 export const bentoAccentKey = 'wrw5w:bento-accent:v1'
 export const bentoBorderKey = 'wrw5w:bento-border:v1'
 
-export type ThemePreference = 'light' | 'dark' | 'system'
+export type ThemePreference = 'light' | 'dark' | 'eye-care' | 'system'
 export const DEFAULT_THEME: 'light' | 'dark' = 'light'
-export const THEME_COLORS = { light: '#f8f9fb', dark: '#0e1116' }
+export const THEME_COLORS = { light: '#f8f9fb', dark: '#0e1116', 'eye-care': '#e6f2e7' }
 export type BentoStyle = 'default' | 'glass' | 'neon' | 'paper' | 'sharp'
 export const DEFAULT_BENTO_STYLE: BentoStyle = 'neon'
 export type BentoAccent = 'cyan' | 'red' | 'orange' | 'blue' | 'purple' | 'green'
@@ -36,7 +36,7 @@ export const BENTO_ACCENTS: ReadonlyArray<{
 ]
 
 export function parseTheme(value: string | null): ThemePreference {
-	return value === 'light' || value === 'dark' || value === 'system' ? value : DEFAULT_THEME
+	return value === 'light' || value === 'dark' || value === 'eye-care' || value === 'system' ? value : DEFAULT_THEME
 }
 
 export function parseBentoStyle(value: string | null): BentoStyle {

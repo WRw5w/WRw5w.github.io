@@ -1,7 +1,7 @@
 'use client'
 
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
-import { Monitor, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react'
+import { Leaf, Monitor, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react'
 import { DialogModal } from '@/components/dialog-modal'
 import { CHIME, isSoundEnabled, play, setSoundEnabled, SOUND_EVENT } from '@/lib/sound'
 import {
@@ -65,11 +65,12 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 	const current = useRef<ThemePreference>(DEFAULT_THEME)
 
 	const applyTheme = useCallback((value: ThemePreference) => {
-		const next = value === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : value
+		const dark = value === 'dark' || (value === 'system' && matchMedia('(prefers-color-scheme: dark)').matches)
+		const next = dark ? 'dark' : 'light'
 		current.current = value
 		document.documentElement.dataset.themePreference = value
 		document.documentElement.dataset.theme = next
-		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[next])
+		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[value === 'eye-care' ? value : next])
 		setPreference(value)
 		setResolved(next)
 	}, [])
@@ -189,6 +190,7 @@ export const useAppearance = () => useContext(AppearanceContext)
 export const THEME_CHOICES = [
 	{ value: 'light', label: '浅色', Icon: Sun },
 	{ value: 'dark', label: '深色', Icon: Moon },
+	{ value: 'eye-care', label: '护眼', Icon: Leaf },
 	{ value: 'system', label: '跟随系统', Icon: Monitor }
 ] as const
 

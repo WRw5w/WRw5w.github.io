@@ -718,7 +718,6 @@ html[data-bento-style='sharp'] .chip {
 	container-type: inline-size;
 }
 
-.themeModeRow,
 .swatchRow {
 	display: flex;
 	align-items: center;
@@ -726,11 +725,10 @@ html[data-bento-style='sharp'] .chip {
 }
 
 .themeModeRow {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr)) minmax(0, 1.45fr);
 	gap: 4px;
-}
-
-.themeModeRow .styleMiniPill {
-	padding-inline: 7px;
+	width: min(100%, 240px);
 }
 
 .swatchRow {
@@ -771,6 +769,12 @@ html[data-bento-style='sharp'] .chip {
 	border-color: var(--primary-500);
 	color: var(--primary-500);
 	background: color-mix(in srgb, var(--primary-500) 12%, transparent);
+}
+
+@container (max-width: 215px) {
+	.themeModeRow svg {
+		display: none;
+	}
 }
 
 /* GitHub follows the overview; the craft strip closes the page. */
