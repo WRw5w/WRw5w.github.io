@@ -8,6 +8,7 @@ import {
 	BENTO_ACCENTS,
 	BENTO_STYLES,
 	DEFAULT_THEME,
+	THEME_COLORS,
 	DEFAULT_BENTO_STYLE,
 	DEFAULT_BENTO_ACCENT,
 	DEFAULT_BENTO_BORDER,
@@ -54,7 +55,7 @@ const AppearanceContext = createContext<Appearance | null>(null)
 
 export function AppearanceProvider({ children }: { children: ReactNode }) {
 	const [preference, setPreference] = useState<ThemePreference>(DEFAULT_THEME)
-	const [resolved, setResolved] = useState<'light' | 'dark'>('dark')
+	const [resolved, setResolved] = useState<'light' | 'dark'>(DEFAULT_THEME)
 	const [style, setStyle] = useState<BentoStyle>(DEFAULT_BENTO_STYLE)
 	const [accent, setAccent] = useState<BentoAccent>(DEFAULT_BENTO_ACCENT)
 	const [borderMode, setBorderMode] = useState<BentoBorderMode>(DEFAULT_BENTO_BORDER)
@@ -68,7 +69,7 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 		current.current = value
 		document.documentElement.dataset.themePreference = value
 		document.documentElement.dataset.theme = next
-		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', next === 'dark' ? '#0e1116' : '#fcfcfa')
+		document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLORS[next])
 		setPreference(value)
 		setResolved(next)
 	}, [])

@@ -5,7 +5,7 @@ import Layout from '@/layout'
 import Head from '@/layout/head'
 import siteContent from '@/config/site-content.json'
 import { BUTTON_FRAME, CARD_FRAME, SWATCH_FRAME } from '@/lib/nine-slice'
-import { DEFAULT_BENTO_ACCENT, DEFAULT_BENTO_STYLE, DEFAULT_BENTO_BORDER, DEFAULT_THEME } from '@/features/appearance/theme-model'
+import { DEFAULT_BENTO_ACCENT, DEFAULT_BENTO_STYLE, DEFAULT_BENTO_BORDER, DEFAULT_THEME, THEME_COLORS } from '@/features/appearance/theme-model'
 
 const {
 	meta: { title, description, username },
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 		description
 	}
 }
-export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: '#0e1116' }
+export const viewport: Viewport = { width: 'device-width', initialScale: 1, viewportFit: 'cover', themeColor: THEME_COLORS[DEFAULT_THEME] }
 
 const htmlStyle: React.CSSProperties & Record<`--${string}`, string> = {
 	'--color-brand': theme.colorBrand,

@@ -53,6 +53,11 @@ html[data-bento-accent='red'] {
 	--primary-glow: rgba(230, 57, 70, 0.3);
 }
 
+html[data-theme='light'][data-bento-accent='red'] {
+	--primary-500: #c42c3d;
+	--primary-600: #a91f30;
+}
+
 html[data-bento-accent='yellow'] {
 	--primary-300: #fcd34d;
 	--primary-400: #fbbf24;
@@ -237,14 +242,14 @@ html[data-bento-style='neon'][data-theme='dark'] {
 }
 
 html[data-bento-style='neon'][data-theme='light'] {
-	--color-bg: #f3f7fd !important;
+	--color-bg: #f8f9fb !important;
 	--color-primary: #0f172a !important;
 	--color-secondary: #475569 !important;
 	--color-card: #ffffff !important;
 	--color-article: #ffffff !important;
 	--color-border: color-mix(in srgb, var(--primary-500) 42%, #cbd5e1) !important;
 	--surface: #ffffff;
-	--surface-soft: #eaf1fb;
+	--surface-soft: #f0f2f5;
 	--surface-accent: color-mix(in srgb, var(--primary-500) 13%, #ffffff);
 	--bento-card-bg: #ffffff;
 	--bento-card-border: color-mix(in srgb, var(--primary-500) 44%, transparent);
@@ -260,6 +265,10 @@ html[data-bento-style='neon'] body::before {
 		linear-gradient(color-mix(in srgb, var(--primary-500) 8%, transparent) 1px, transparent 1px) center / 60px 60px;
 	-webkit-mask: none;
 	mask: none;
+}
+
+html[data-bento-style='neon'][data-theme='light'] body::before {
+	opacity: 0.55;
 }
 
 html[data-bento-style='neon'][data-theme='dark'] .bento-card h1,

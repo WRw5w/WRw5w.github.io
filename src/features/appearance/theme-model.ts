@@ -4,7 +4,8 @@ export const bentoAccentKey = 'wrw5w:bento-accent:v1'
 export const bentoBorderKey = 'wrw5w:bento-border:v1'
 
 export type ThemePreference = 'light' | 'dark' | 'system'
-export const DEFAULT_THEME: ThemePreference = 'dark'
+export const DEFAULT_THEME: 'light' | 'dark' = 'light'
+export const THEME_COLORS = { light: '#f8f9fb', dark: '#0e1116' }
 export type BentoStyle = 'default' | 'glass' | 'neon' | 'paper' | 'sharp'
 export const DEFAULT_BENTO_STYLE: BentoStyle = 'neon'
 export type BentoAccent = 'cyan' | 'red' | 'orange' | 'blue' | 'purple' | 'green'
