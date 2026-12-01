@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, ChevronLeft, ChevronRight, Expand, ImageOff, X } from 'lucide-react'
 import { DialogModal } from '@/components/dialog-modal'
 import type { ProjectJourney, ProjectShot } from '@/content/project-showcases'
+import { DistillIsolationDiagram } from './distill-isolation-diagram'
 
 function ShotImage({ shot, eager = false }: { shot: ProjectShot; eager?: boolean }) {
 	const [failed, setFailed] = useState(false)
@@ -92,6 +93,10 @@ export function ProjectGallery({ name, shots, journeys = [] }: { name: string; s
 	}, [shots])
 	const shot = shots[active]
 	if (!shot) return null
+	const themedDiagram = shot.id === 'blind-isolation' && shot.src.endsWith('/dp-blind-isolation.png')
+	const renderShot = () => themedDiagram
+		? <DistillIsolationDiagram title={shot.title} description={shot.description} boundary={shot.capture.boundary} />
+		: <ShotImage key={shot.src} shot={shot} eager />
 	const selectedJourney = journeys.find(item => item.id === journeyId)
 	const visibleIndices = selectedJourney
 		? selectedJourney.shots.map(id => shots.findIndex(item => item.id === id)).filter(index => index >= 0)
@@ -172,8 +177,8 @@ export function ProjectGallery({ name, shots, journeys = [] }: { name: string; s
 					</div>
 				</figcaption>
 				<div className='gallery-stage'>
-					<div className='gallery-image'>
-						<ShotImage key={shot.src} shot={shot} eager />
+					<div className={themedDiagram ? 'gallery-image gallery-image-diagram' : 'gallery-image'}>
+						{renderShot()}
 					</div>
 					<div className='gallery-stage-bar'>
 						<span>{shot.provenance}</span>
@@ -226,8 +231,8 @@ export function ProjectGallery({ name, shots, journeys = [] }: { name: string; s
 							</button>
 						</div>
 					</div>
-					<div className='gallery-lightbox-image' tabIndex={0} aria-label='项目画面，左右方向键切换'>
-						<ShotImage key={shot.src} shot={shot} eager />
+					<div className={themedDiagram ? 'gallery-lightbox-image gallery-lightbox-diagram' : 'gallery-lightbox-image'} tabIndex={0} aria-label='项目画面，左右方向键切换'>
+						{renderShot()}
 					</div>
 					<div className='gallery-lightbox-footer'>
 						<button className='button-light' disabled={position === 0} onClick={() => move(-1)} aria-label='上一张项目画面'>

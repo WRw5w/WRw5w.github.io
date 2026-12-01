@@ -964,6 +964,15 @@
 	min-height: 0;
 	flex-shrink: 1;
 }
+.gallery-image.gallery-image-diagram {
+	display: block;
+	height: auto;
+}
+.gallery-lightbox-image.gallery-lightbox-diagram {
+	display: block;
+	height: auto;
+	overflow: auto;
+}
 @keyframes showcase-content-in {
 	from {
 		opacity: 0.5;

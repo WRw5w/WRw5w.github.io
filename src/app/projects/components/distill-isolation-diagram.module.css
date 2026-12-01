@@ -1,0 +1,88 @@
+.diagram {
+	--diagram-accent: var(--primary-600);
+
+	display: grid;
+	gap: clamp(14px, 2vw, 22px);
+	width: 100%;
+	padding: clamp(14px, 2.4vw, 26px);
+	background: var(--color-article);
+	color: var(--ui-text);
+}
+
+:global(html[data-theme='dark']) .diagram {
+	--diagram-accent: var(--primary-400);
+}
+
+.diagram p,
+.diagram ul {
+	margin: 0;
+	color: var(--ui-muted);
+	line-height: 1.6;
+}
+
+.label {
+	display: inline-block;
+	width: fit-content;
+	padding: 3px 8px;
+	border-radius: var(--ui-control-radius);
+	background: var(--surface-accent);
+	color: var(--diagram-accent);
+	font-size: 11px;
+	font-weight: 700;
+	letter-spacing: 0.035em;
+}
+
+.title {
+	display: block;
+	margin: 8px 0 4px;
+	font-size: clamp(18px, 2.4vw, 26px);
+	line-height: 1.25;
+}
+
+.diagram header p {
+	font-size: 13px;
+}
+
+.columns {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 12px;
+}
+
+.column {
+	display: grid;
+	align-content: start;
+	gap: 9px;
+	min-width: 0;
+	padding: clamp(12px, 1.5vw, 17px);
+	border: 1px solid var(--color-border);
+	border-radius: var(--ui-radius);
+	background: var(--ui-well);
+}
+
+.column strong {
+	font-size: 16px;
+	line-height: 1.4;
+}
+
+.column ul {
+	display: grid;
+	gap: 7px;
+	padding-inline-start: 1.05em;
+	list-style: disc;
+	font-size: 13px;
+}
+
+.column code {
+	overflow-wrap: anywhere;
+}
+
+.boundary {
+	font-size: 12px;
+}
+
+@media (max-width: 680px) {
+	.columns {
+		grid-template-columns: minmax(0, 1fr);
+	}
+}
