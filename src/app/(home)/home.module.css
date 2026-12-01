@@ -706,21 +706,34 @@ html[data-bento-style='sharp'] .chip {
 
 /* ---------- 11. Theme & Style Switcher Card ---------- */
 .cellTheme :global(.bento-card-body) {
-	padding: 12px 14px;
+	padding: 10px 12px;
 }
 
 .themeCardWrap {
-	display: flex;
-	flex-direction: column;
-	align-items: center;
-	justify-content: center;
-	gap: 8px;
+	display: grid;
+	justify-items: center;
+	align-content: center;
+	gap: 6px;
+	width: 100%;
+	container-type: inline-size;
 }
 
+.themeModeRow,
 .swatchRow {
 	display: flex;
 	align-items: center;
 	justify-content: center;
+}
+
+.themeModeRow {
+	gap: 4px;
+}
+
+.themeModeRow .styleMiniPill {
+	padding-inline: 7px;
+}
+
+.swatchRow {
 	gap: 8px;
 }
 
@@ -730,15 +743,21 @@ html[data-bento-style='sharp'] .chip {
 }
 
 .stylePillsRow {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
+	display: grid;
+	grid-template-columns: repeat(5, minmax(0, 1fr));
 	gap: 4px;
+	width: min(100%, 240px);
 }
 
 .styleMiniPill {
-	padding: 2px 7px;
-	font-size: 10px;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 3px;
+	min-height: 24px;
+	padding: 2px;
+	white-space: nowrap;
+	font-size: clamp(9px, 5.2cqi, 11px);
 	font-weight: 600;
 	border-radius: 999px;
 	border: 1px solid var(--color-border);
@@ -748,7 +767,7 @@ html[data-bento-style='sharp'] .chip {
 }
 
 .styleMiniPill:hover,
-.styleMiniPill.isActive {
+.styleMiniPill[aria-pressed='true'] {
 	border-color: var(--primary-500);
 	color: var(--primary-500);
 	background: color-mix(in srgb, var(--primary-500) 12%, transparent);

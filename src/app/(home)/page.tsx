@@ -11,7 +11,7 @@ import { projectShowcases } from '@/content/project-showcases'
 import { authorAvatar } from '@/config/brand-assets'
 import resumeSnapshot from '@/config/resume-snapshot.json'
 import { ASTRO_WEBSITE_URL, DOSSIER_URL, SLIDES_URL } from '@/lib/site-url'
-import { useAppearance } from '@/features/appearance/theme'
+import { THEME_CHOICES, useAppearance } from '@/features/appearance/theme'
 import { BENTO_ACCENTS, BENTO_STYLES } from '@/features/appearance/theme-model'
 import { BentoCard } from '@/features/bento/bento-card'
 import { MiniWireframeGlobe, ParquetWaveGrid, RippleTrailGrid, WavePatternGrid } from '@/features/bento/bento-backgrounds'
@@ -310,6 +310,15 @@ export default function Home() {
 				{/* 11. Theme & Style Switcher Card (col-span-1 row-span-1) */}
 				<BentoCard className={styles.cellTheme}>
 					<div className={styles.themeCardWrap}>
+						<div className={styles.themeModeRow} role='group' aria-label='背景颜色'>
+							{THEME_CHOICES.map(({ value, label, Icon }) => (
+								<button key={value} type='button' className={styles.styleMiniPill}
+									aria-pressed={appearance?.preference === value} onClick={() => appearance?.choose(value)}>
+									<Icon size={12} aria-hidden='true' />
+									{label}
+								</button>
+							))}
+						</div>
 						<div className={styles.swatchRow} role='group' aria-label='快速切换强调色'>
 							{BENTO_ACCENTS.map(item => (
 								<button
@@ -318,6 +327,7 @@ export default function Home() {
 									className={'bento-swatch' + (appearance?.accent === item.id ? ' is-active' : '')}
 									style={{ '--swatch-color': item.color } as React.CSSProperties}
 									aria-label={item.label}
+									aria-pressed={appearance?.accent === item.id}
 									title={item.label}
 									onClick={() => appearance?.chooseAccent(item.id)}
 								/>
@@ -328,7 +338,8 @@ export default function Home() {
 								<button
 									key={item.id}
 									type='button'
-									className={styles.styleMiniPill + (appearance?.style === item.id && appearance?.borderMode !== 'custom' ? ` ${styles.isActive}` : '')}
+									className={styles.styleMiniPill}
+									aria-pressed={appearance?.style === item.id}
 									onClick={() => appearance?.chooseStyle(item.id)}>
 									{item.english}
 								</button>

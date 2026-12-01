@@ -186,6 +186,12 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
 
 export const useAppearance = () => useContext(AppearanceContext)
 
+export const THEME_CHOICES = [
+	{ value: 'light', label: '浅色', Icon: Sun },
+	{ value: 'dark', label: '深色', Icon: Moon },
+	{ value: 'system', label: '跟随系统', Icon: Monitor }
+] as const
+
 export function ThemeOptions() {
 	const appearance = useContext(AppearanceContext)
 	if (!appearance) return null
@@ -195,13 +201,7 @@ export function ThemeOptions() {
 		<div className='appearance-options'>
 			<div className='appearance-section-label'>明暗模式 · COLOR MODE</div>
 			<div className='theme-choices' role='group' aria-label='选择显示主题'>
-				{(
-					[
-						{ value: 'light', label: '浅色', Icon: Sun },
-						{ value: 'dark', label: '深色', Icon: Moon },
-						{ value: 'system', label: '跟随系统', Icon: Monitor }
-					] as const
-				).map(({ value, label, Icon }) => (
+				{THEME_CHOICES.map(({ value, label, Icon }) => (
 					<button type='button' key={value} aria-pressed={appearance.preference === value} onClick={() => appearance.choose(value)}>
 						<Icon size={18} />
 						<span>{label}</span>
