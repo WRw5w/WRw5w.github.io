@@ -2,10 +2,13 @@ import Link from 'next/link'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import type { Project } from './project-card'
 import { projectShowcases } from '@/content/project-showcases'
+import { ProjectDiagramPreview } from './project-diagram'
 
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
 	const showcase = project.slug ? projectShowcases[project.slug] : undefined
-	const preview = showcase?.type === 'contribution' ? '/images/projects/showcase/tool-safety-overview.svg' : showcase?.shots[0]?.src
+	const contribution = showcase?.type === 'contribution'
+	const shot = contribution ? undefined : showcase?.shots[0]
+	const preview = contribution ? '/images/projects/showcase/tool-safety-overview.svg' : shot?.src
 	return (
 		<article data-ui-surface='panel' className='project-row'>
 			<Link href={project.url} className='project-row-logo' aria-label={`查看 ${project.name}`}>
@@ -44,13 +47,17 @@ export function ProjectRow({ project, index }: { project: Project; index: number
 					className='project-row-preview'
 					aria-label={`${project.name} ${showcase?.type === 'contribution' ? '查看 PR 动画讲解' : '查看实现画面'}`}>
 					<div>
-						<img
-							src={preview}
-							alt={showcase?.type === 'contribution' ? '工具请求经过安全扫描后分流的讲解预览图' : showcase?.shots[0]?.alt || ''}
-							width={480}
-							height={320}
-							loading='lazy'
-						/>
+						{shot?.diagram ? (
+							<ProjectDiagramPreview diagram={shot.diagram} title={shot.title} />
+						) : (
+							<img
+								src={preview}
+								alt={contribution ? '工具请求经过安全扫描后分流的讲解预览图' : shot?.alt || ''}
+								width={480}
+								height={320}
+								loading='lazy'
+							/>
+						)}
 					</div>
 					<span>
 						{showcase?.type === 'contribution' ? '六章动态讲解 · 三种执行分支' : `${showcase?.shots.length} 张实现画面 · 点击查看`}

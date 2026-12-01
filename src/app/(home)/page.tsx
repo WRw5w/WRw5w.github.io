@@ -15,6 +15,7 @@ import { ASTRO_WEBSITE_URL, DOSSIER_URL, SLIDES_URL } from '@/lib/site-url'
 import { THEME_CHOICES, useAppearance } from '@/features/appearance/theme'
 import { BENTO_ACCENTS, BENTO_STYLES } from '@/features/appearance/theme-model'
 import { BentoCard } from '@/features/bento/bento-card'
+import { ProjectDiagramPreview } from '../projects/components/project-diagram'
 import { MiniWireframeGlobe, ParquetWaveGrid, RippleTrailGrid, WavePatternGrid } from '@/features/bento/bento-backgrounds'
 import { TimeZoneBentoCard } from '@/features/bento/timezone-card'
 import { ZenbotTurntable } from '@/features/zenbot/zenbot-turntable'
@@ -51,9 +52,26 @@ const marqueeShots = Object.entries(projectShowcases).flatMap(([slug, showcase])
 	showcase.shots.slice(0, 2).map(shot => ({
 		id: `${slug}-${shot.id}`,
 		src: shot.src,
-		alt: shot.alt
+		title: shot.title,
+		diagram: shot.diagram
 	}))
 )
+
+function ProjectMarqueeRow({ shots, className }: { shots: typeof marqueeShots; className: string }) {
+	return (
+		<div className={className}>
+			{[...shots, ...shots].map((shot, index) =>
+				shot.diagram ? (
+					<div key={`${shot.id}-${index}`} className={styles.marqueeTile}>
+						<ProjectDiagramPreview diagram={shot.diagram} title={shot.title} />
+					</div>
+				) : (
+					<img key={`${shot.id}-${index}`} className={styles.marqueeTile} src={shot.src} alt='' loading='lazy' />
+				)
+			)}
+		</div>
+	)
+}
 
 export default function Home() {
 	const { siteContent } = useConfigStore()
@@ -250,16 +268,8 @@ export default function Home() {
 						<div className={styles.marqueeBg} aria-hidden='true'>
 							<div className={styles.marqueeFadeLeft} />
 							<div className={styles.marqueeFadeRight} />
-							<div className={styles.marqueeRowLeft}>
-								{[...row1, ...row1].map((shot, idx) => (
-									<img key={`r1-${shot.id}-${idx}`} src={shot.src} alt='' loading='lazy' />
-								))}
-							</div>
-							<div className={styles.marqueeRowRight}>
-								{[...row2, ...row2].map((shot, idx) => (
-									<img key={`r2-${shot.id}-${idx}`} src={shot.src} alt='' loading='lazy' />
-								))}
-							</div>
+							<ProjectMarqueeRow shots={row1} className={styles.marqueeRowLeft} />
+							<ProjectMarqueeRow shots={row2} className={styles.marqueeRowRight} />
 						</div>
 					}>
 					<div className={styles.overlayCardContent}>

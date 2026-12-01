@@ -29,3 +29,25 @@ export function ProjectDiagramView({ diagram, title, description, boundary }: {
 		</div>
 	)
 }
+
+export function ProjectDiagramPreview({ diagram, title }: { diagram: ProjectDiagram; title: string }) {
+	return (
+		<div className={`${styles.diagram} ${styles.preview}`} aria-hidden='true'>
+			<div className={styles.previewContent}>
+				<header>
+					<span className={styles.label}>{diagram.badge}</span>
+					<strong className={styles.title}>{title}</strong>
+				</header>
+				<div className={styles.previewColumns}>
+					{diagram.columns.map(({ tag, heading, bullets }) => (
+						<div key={tag} className={styles.column}>
+							<span className={styles.label}>{tag}</span>
+							<strong>{heading}</strong>
+							<p>{bullets[0]}</p>
+						</div>
+					))}
+				</div>
+			</div>
+		</div>
+	)
+}

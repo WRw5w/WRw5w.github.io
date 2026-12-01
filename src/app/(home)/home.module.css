@@ -587,12 +587,13 @@ html[data-bento-style='sharp'] .chip {
 	animation: bento-marquee-right 18s linear infinite;
 }
 
-.marqueeBg img {
+.marqueeTile {
 	width: 84px;
 	height: 54px;
 	object-fit: cover;
 	border-radius: 8px;
 	flex-shrink: 0;
+	overflow: hidden;
 }
 
 .marqueeFadeLeft,
