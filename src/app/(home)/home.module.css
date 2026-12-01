@@ -302,6 +302,23 @@
 	color: var(--color-secondary);
 }
 
+.stackGroupLink .stackLabel {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+}
+
+.stackGroupLink:hover .stackLabel,
+.stackGroupLink:focus-visible .stackLabel {
+	color: var(--link-color);
+}
+
+.stackGroupLink:focus-visible,
+.chipLink:focus-visible {
+	outline: 2px solid var(--link-color);
+	outline-offset: 3px;
+}
+
 .chipList {
 	display: flex;
 	flex-wrap: wrap;
@@ -321,6 +338,13 @@
 .chip:hover {
 	border-color: var(--primary-500);
 	color: var(--primary-500);
+}
+
+.chipLink {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	color: var(--link-color);
 }
 
 html[data-bento-style='sharp'] .chip {

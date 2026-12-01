@@ -9,6 +9,7 @@ import { articleHref } from '@/features/discovery/catalog'
 import { ContributionWidget } from '@/features/github/contribution-widget'
 import { projectShowcases } from '@/content/project-showcases'
 import { authorAvatar } from '@/config/brand-assets'
+import publicContact from '@/config/homepage-contact.json'
 import resumeSnapshot from '@/config/resume-snapshot.json'
 import { ASTRO_WEBSITE_URL, DOSSIER_URL, SLIDES_URL } from '@/lib/site-url'
 import { THEME_CHOICES, useAppearance } from '@/features/appearance/theme'
@@ -20,22 +21,29 @@ import { ZenbotTurntable } from '@/features/zenbot/zenbot-turntable'
 import { PixelGithubIcon, PixelHeartButton, PixelLaughIcon } from '@/features/zenbot/pixel-icons'
 import styles from './home.module.css'
 
-const STACK_GROUPS = [
+const STACK_GROUPS: { group: string; href?: string; items: (string | { label: string; href: string })[] }[] = [
 	{
 		group: '算法与程序设计 · ALGORITHM',
+		href: '/projects/algorithm-archive',
 		items: ['Python', 'C / C++', '数据结构与图论', 'ICPC 铜牌', '蓝桥杯国一', '百度之星金奖', '码蹄杯金奖']
 	},
 	{
 		group: '智能体工程探索 · AGENT',
-		items: ['TaskWatcher 架构', 'PID 常驻监听', 'Heartbeat 回执', '多 Agent 拓扑', 'Codex 工作流', 'MCP / Skill']
+		items: [
+			'TaskWatcher 架构',
+			{ label: 'ai_help_chat', href: '/projects/ai-help-chat' },
+			{ label: 'distill_pipeline', href: '/projects/distill-pipeline' },
+			'Codex 工作流',
+			'MCP / Skill'
+		]
 	},
 	{
 		group: 'AI 与系统学习 · LEARNING',
-		items: ['JYY 生成式软件工程', 'D2L 动手学深度学习', 'JYY 操作系统', '噪声标签鲁棒微调']
+		items: ['JYY 生成式软件工程', 'D2L 动手学深度学习', 'JYY 操作系统']
 	},
 	{
 		group: '个人工具 · TOOLING',
-		items: ['Codex', 'Antigravity', 'WSL2']
+		items: ['Codex', 'Antigravity', 'WSL2', 'LaTeX', 'Git']
 	}
 ]
 
@@ -55,7 +63,6 @@ export default function Home() {
 	const totalArticles = items.length || 6
 	const { profile } = resumeSnapshot
 	const github = siteContent.socialButtons.find(button => button.id === 'github' && button.value.trim())
-	const email = siteContent.socialButtons.find(button => button.type === 'email' && button.value.trim())?.value || profile.email
 	const gridRef = useRef<HTMLDivElement>(null)
 	const [easterEggTip, setEasterEggTip] = useState(false)
 	const row1 = marqueeShots.slice(0, Math.ceil(marqueeShots.length / 2))
@@ -149,18 +156,34 @@ export default function Home() {
 				{/* 2. Stack & Learning Card (col-span-1 row-span-6) */}
 				<BentoCard title='Stack & Focus · 技术与积累' className={styles.cellStack}>
 					<div className={styles.stackWrap}>
-						{STACK_GROUPS.map(({ group, items: chips }) => (
-							<div key={group} className={styles.stackGroup}>
-								<span className={styles.stackLabel}>{group}</span>
-								<div className={styles.chipList}>
-									{chips.map(chip => (
-										<span key={chip} className={styles.chip}>
-											{chip}
-										</span>
-									))}
-								</div>
-							</div>
-						))}
+						{STACK_GROUPS.map(({ group, href, items: chips }) => {
+							const content = (
+								<>
+									<span className={styles.stackLabel}>
+										{group}
+										{href && <ArrowUpRight size={13} aria-hidden='true' />}
+									</span>
+									<span className={styles.chipList}>
+										{chips.map(chip =>
+											typeof chip === 'string' ? (
+												<span key={chip} className={styles.chip}>{chip}</span>
+											) : (
+												<Link key={chip.href} href={chip.href} className={`${styles.chip} ${styles.chipLink}`}>
+													{chip.label} <ArrowUpRight size={11} aria-hidden='true' />
+												</Link>
+											)
+										)}
+									</span>
+								</>
+							)
+							return href ? (
+								<Link key={group} href={href} className={`${styles.stackGroup} ${styles.stackGroupLink}`} aria-label='算法与程序设计，查看竞赛证书'>
+									{content}
+								</Link>
+							) : (
+								<div key={group} className={styles.stackGroup}>{content}</div>
+							)
+						})}
 						<div className={styles.stackFooter}>
 							<Link href='/blog' className={styles.inlineAccentLink}>
 								查看全部文章 <ArrowUpRight size={14} />
@@ -179,7 +202,8 @@ export default function Home() {
 
 						<address className={styles.contactAddress}>
 							<span className={styles.metaTitle}>基本与联系</span>
-							{email && <a href={`mailto:${email}`}>{email}</a>}
+							<p>电话 · <a href={`tel:+86${publicContact.phone}`}>{publicContact.phone}</a></p>
+							<p>邮箱 · <a href={`mailto:${publicContact.email}`}>{publicContact.email}</a></p>
 							<p>{profile.school} · {profile.campus}</p>
 							<p>
 								GitHub ·{' '}
