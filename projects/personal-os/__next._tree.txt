@@ -2,9 +2,9 @@
 :HL["/_next/static/chunks/2e4lxq9wjah5k.css","style"]
 :HL["/_next/static/chunks/2itqqzwvfj3r5.css","style"]
 :HC["/",""]
-:HL["/_next/static/chunks/2n0e1g24k850z.css","style"]
+:HL["/_next/static/chunks/0vrt3t3snkrng.css","style"]
 :HL["/images/projects/personal-os.svg","image"]
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"personal-os","s":["components","services"]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"projects","h":64,"c":"$Q2"}]]
-0:{"b":"nPbFb4mRcOiKXRxuIsu6V","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"nwMliaXo-G4xJrPpqKVsH","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
