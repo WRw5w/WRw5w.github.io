@@ -8,6 +8,7 @@ import { parseContributions, contributionSource, contributionUsername } from '..
 
 const root = fileURLToPath(new URL('../', import.meta.url))
 const githubDefaults = JSON.parse(fs.readFileSync(path.join(root, 'src/config/github.json'), 'utf8'))
+const projectRedirects = JSON.parse(fs.readFileSync(path.join(root, 'src/config/project-redirects.json'), 'utf8'))
 const profilePages = process.env.PAGES_PROFILE === '1'
 const rawBasePath = process.env.PAGES_BASE_PATH ?? (profilePages ? '/' : `/${githubDefaults.repo}`)
 const basePath = rawBasePath === '/' ? '' : rawBasePath.replace(/\/+$/, '')
@@ -147,6 +148,7 @@ if (basePath) {
 	}
 }
 for (const [relative, target] of [
+	...Object.entries(projectRedirects).map(([slug, target]) => [`projects/${slug}`, target]),
 	['assistant', `${basePath}/?chat=1`],
 	['pictures/stories', `${basePath}/pictures/`],
 	...(profilePages ? [['live2d', `${basePath}/`]] : []),

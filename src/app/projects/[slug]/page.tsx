@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises'
 import path from 'node:path'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, redirect } from 'next/navigation'
 import { ArrowLeft, ArrowUpRight, FileText } from 'lucide-react'
 import projectData from '../list.json'
 import { hasProjectDetail, type Project } from '../types'
@@ -11,11 +11,13 @@ import { ProjectContribution } from '../components/project-contribution'
 import { ProjectGallery } from '../components/project-gallery'
 import { ProjectAdvantages } from '../components/project-advantages'
 import { projectShowcases } from '@/content/project-showcases'
+import projectRedirects from '@/config/project-redirects.json'
 import projectArticleData from '@/content/project-articles.json'
 import { ProjectArticles } from '../components/project-articles'
 import { CompetitionArchive } from '../components/competition-archive'
 
 const projects: Project[] = projectData
+const redirects: Partial<Record<string, string>> = projectRedirects
 
 export function generateStaticParams() {
 	return projects.filter(hasProjectDetail).map(project => ({ slug: project.slug }))
@@ -29,6 +31,8 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
 	const { slug } = await params
 	const project = projects.filter(hasProjectDetail).find(item => item.slug === slug)
 	if (!project) notFound()
+	const target = redirects[project.slug]
+	if (target) redirect(target)
 	if (slug === 'algorithm-archive') return <CompetitionArchive title={project.name} logo={project.image} />
 	const folder = path.join(process.cwd(), 'src/content/projects', project.slug)
 	const files = await Promise.all([fs.readFile(path.join(folder, 'README.md'), 'utf8'), fs.readFile(path.join(folder, 'source.json'), 'utf8')]).catch(
