@@ -213,6 +213,12 @@
 	max-width: 560px;
 }
 
+.gpaLink {
+	color: var(--link-color);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
 .heroSub {
 	margin-top: 8px !important;
 	font-size: 13.5px;

@@ -9,6 +9,7 @@ import { articleHref } from '@/features/discovery/catalog'
 import { ContributionWidget } from '@/features/github/contribution-widget'
 import { projectShowcases } from '@/content/project-showcases'
 import { authorAvatar } from '@/config/brand-assets'
+import projectRedirects from '@/config/project-redirects.json'
 import publicContact from '@/config/homepage-contact.json'
 import resumeSnapshot from '@/config/resume-snapshot.json'
 import { ASTRO_WEBSITE_URL, DOSSIER_URL, SLIDES_URL } from '@/lib/site-url'
@@ -31,9 +32,9 @@ const STACK_GROUPS: { group: string; href?: string; items: (string | { label: st
 	{
 		group: '智能体工程探索 · AGENT',
 		items: [
-			{ label: 'TaskWatcher 架构', href: '/projects/taskwatcher' },
-			{ label: 'ai_help_chat', href: '/projects/ai-help-chat' },
-			{ label: 'distill_pipeline', href: '/projects/distill-pipeline' },
+			{ label: 'TaskWatcher 架构', href: projectRedirects.taskwatcher },
+			{ label: 'ai_help_chat', href: projectRedirects['ai-help-chat'] },
+			{ label: 'distill_pipeline', href: projectRedirects['distill-pipeline'] },
 			'Codex 工作流',
 			'MCP / Skill'
 		]
@@ -129,10 +130,10 @@ export default function Home() {
 									你好，我是 <span>{siteContent.meta.username}</span>
 								</h1>
 								<p className={styles.heroLead}>
-									{profile.school} · {profile.major} {profile.cohort}本科生（年级专业 GPA 排名{' '}
-									<strong>
-										第 {profile.gpaRank} 名
-									</strong>
+									{profile.school} · {profile.major} {profile.cohort}本科生（
+									<a href={`${projectRedirects['personal-os']}#/3`} className={styles.gpaLink}>
+										年级专业 GPA 排名 <strong>第 {profile.gpaRank} 名</strong>
+									</a>
 									，综测专业第 {profile.comprehensiveRank} 名）。探索 <strong>智能体系统架构</strong>，也打 <strong>程序设计竞赛</strong>。
 								</p>
 								<p className={styles.heroSub}>
@@ -186,9 +187,9 @@ export default function Home() {
 											typeof chip === 'string' ? (
 												<span key={chip} className={styles.chip}>{chip}</span>
 											) : (
-												<Link key={chip.href} href={chip.href} className={`${styles.chip} ${styles.chipLink}`}>
+												<a key={chip.label} href={chip.href} className={`${styles.chip} ${styles.chipLink}`}>
 													{chip.label} <ArrowUpRight size={11} aria-hidden='true' />
-												</Link>
+												</a>
 											)
 										)}
 									</span>

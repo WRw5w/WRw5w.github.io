@@ -5,24 +5,29 @@ import { projectShowcases } from '@/content/project-showcases'
 import projectRedirects from '@/config/project-redirects.json'
 import { ProjectDiagramPreview } from './project-diagram'
 
+const redirects: Partial<Record<string, string>> = projectRedirects
+
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
 	const showcase = project.slug ? projectShowcases[project.slug] : undefined
-	const archiveHref = project.slug && Object.hasOwn(projectRedirects, project.slug) ? `/projects/${project.slug}/archive` : undefined
+	const target = project.slug ? redirects[project.slug] : undefined
+	const archiveHref = target ? `${project.url}/archive` : undefined
+	const entryHref = target ?? project.url
+	const EntryLink = target ? 'a' : Link
 	const contribution = showcase?.type === 'contribution'
 	const shot = contribution ? undefined : showcase?.shots[0]
 	const preview = contribution ? '/images/projects/showcase/tool-safety-overview.svg' : shot?.src
 	return (
 		<article data-ui-surface='panel' className='project-row'>
-			<Link href={project.url} className='project-row-logo' aria-label={`查看 ${project.name}`}>
+			<EntryLink href={entryHref} className='project-row-logo' aria-label={`查看 ${project.name}`}>
 				<img src={project.image} alt={`${project.name} logo`} width={80} height={80} />
-			</Link>
+			</EntryLink>
 			<div className='project-row-copy'>
 				<div className='project-row-topline'>
 					<span className='project-kind'>{showcase?.type === 'contribution' ? '开源贡献 · PR #2091' : project.kind || '项目'}</span>
 					<span className='project-index'>{String(index + 1).padStart(2, '0')}</span>
 				</div>
 				<h2>
-					<Link href={project.url}>{project.name}</Link>
+					<EntryLink href={entryHref}>{project.name}</EntryLink>
 				</h2>
 				{project.positioning && <p className='project-positioning'>{showcase?.type === 'contribution' ? '工具执行前的安全防护' : project.positioning}</p>}
 				<p className='project-description'>{showcase?.summary || project.description}</p>
@@ -32,9 +37,9 @@ export function ProjectRow({ project, index }: { project: Project; index: number
 							<span key={tag}>{tag}</span>
 						))}
 					</div>
-					<Link href={project.url} className='text-link'>
+					<EntryLink href={entryHref} className='text-link'>
 					{contribution ? '展开 PR 讲解' : archiveHref ? '查看演示' : '查看项目'} <ArrowRight size={15} />
-					</Link>
+					</EntryLink>
 				</div>
 				{project.github && (
 					<a className='project-repo-link' href={project.github} target='_blank' rel='noreferrer'>
