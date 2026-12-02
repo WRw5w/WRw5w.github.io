@@ -2,10 +2,12 @@ import Link from 'next/link'
 import { ArrowUpRight, ArrowRight } from 'lucide-react'
 import type { Project } from './project-card'
 import { projectShowcases } from '@/content/project-showcases'
+import projectRedirects from '@/config/project-redirects.json'
 import { ProjectDiagramPreview } from './project-diagram'
 
 export function ProjectRow({ project, index }: { project: Project; index: number }) {
 	const showcase = project.slug ? projectShowcases[project.slug] : undefined
+	const archiveHref = project.slug && Object.hasOwn(projectRedirects, project.slug) ? `/projects/${project.slug}/archive` : undefined
 	const contribution = showcase?.type === 'contribution'
 	const shot = contribution ? undefined : showcase?.shots[0]
 	const preview = contribution ? '/images/projects/showcase/tool-safety-overview.svg' : shot?.src
@@ -31,7 +33,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
 						))}
 					</div>
 					<Link href={project.url} className='text-link'>
-						{showcase?.type === 'contribution' ? '展开 PR 讲解' : '查看项目'} <ArrowRight size={15} />
+					{contribution ? '展开 PR 讲解' : archiveHref ? '查看演示' : '查看项目'} <ArrowRight size={15} />
 					</Link>
 				</div>
 				{project.github && (
@@ -43,9 +45,9 @@ export function ProjectRow({ project, index }: { project: Project; index: number
 			</div>
 			{preview && (
 				<Link
-					href={project.url}
+					href={archiveHref ?? project.url}
 					className='project-row-preview'
-					aria-label={`${project.name} ${showcase?.type === 'contribution' ? '查看 PR 动画讲解' : '查看实现画面'}`}>
+					aria-label={`${project.name} ${contribution ? '查看 PR 动画讲解' : '查看实现画面'}`}>
 					<div>
 						{shot?.diagram ? (
 							<ProjectDiagramPreview diagram={shot.diagram} title={shot.title} />
@@ -60,7 +62,7 @@ export function ProjectRow({ project, index }: { project: Project; index: number
 						)}
 					</div>
 					<span>
-						{showcase?.type === 'contribution' ? '六章动态讲解 · 三种执行分支' : `${showcase?.shots.length} 张实现画面 · 点击查看`}
+						{contribution ? '六章动态讲解 · 三种执行分支' : `${showcase?.shots.length} 张实现画面 · ${archiveHref ? '旧版归档' : '点击查看'}`}
 						<ArrowUpRight size={13} />
 					</span>
 				</Link>
