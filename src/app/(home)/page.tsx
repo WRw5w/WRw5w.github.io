@@ -31,7 +31,7 @@ const STACK_GROUPS: { group: string; href?: string; items: (string | { label: st
 	{
 		group: '智能体工程探索 · AGENT',
 		items: [
-			'TaskWatcher 架构',
+			{ label: 'TaskWatcher 架构', href: '/projects/taskwatcher' },
 			{ label: 'ai_help_chat', href: '/projects/ai-help-chat' },
 			{ label: 'distill_pipeline', href: '/projects/distill-pipeline' },
 			'Codex 工作流',
@@ -40,7 +40,7 @@ const STACK_GROUPS: { group: string; href?: string; items: (string | { label: st
 	},
 	{
 		group: 'AI 与系统学习 · LEARNING',
-		items: ['JYY 生成式软件工程', 'D2L 动手学深度学习', 'JYY 操作系统']
+		items: ['JYY 生成式软件工程', 'D2L 动手学深度学习']
 	},
 	{
 		group: '个人工具 · TOOLING',
